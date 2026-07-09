@@ -1,0 +1,68 @@
+# Command Definition — validate_framework
+#
+# Operational wrapper around the existing repository tooling in
+# tools/cli.py (cmd_check). Not a documentary-production command — an
+# infrastructure/maintenance command exposed through the same interface
+# for consistency.
+
+id: validate_framework
+display_name: "Validate Framework"
+version: "1.0.0"
+status: ACTIVE
+
+purpose: >
+  Run the full read-only validation gate suite against the repository —
+  front-matter completeness and link integrity — without modifying
+  anything.
+
+trigger:
+  event: validation_requested
+  natural_language_examples:
+    - "Check the framework for errors"
+    - "Validate the repository"
+    - "Run the quality gates"
+    - "Is everything still consistent?"
+
+workflow:
+  file: tools/cli.py
+  entrypoint: "python3 tools/cli.py check"
+  doc_ref: quality/QUALITY_GATES.md
+  steps:
+    - step: check_front_matter
+      command: "python3 scripts/check_front_matter.py"
+      pass_condition: All required front-matter fields present and valid on every docs/<category>/*.md
+    - step: check_links
+      command: "python3 quality/check_links.py"
+      pass_condition: No broken relative links (excluding documented pre-existing exceptions)
+
+agent_chain:
+  primary: null
+  chain: []
+  note: This command runs no framework agent; it is a repository-tooling operation.
+
+runtime_requirements:
+  runtime_config: null
+  note: Runs outside the runtime/agent layer; operates on the repository filesystem directly.
+
+inputs:
+  required: []
+  optional: []
+
+outputs:
+  - object: ValidationReport
+    description: Combined stdout and process exit code from check_front_matter.py and check_links.py.
+
+validation:
+  - Both underlying scripts must exit 0 for the command to report success.
+
+error_handling:
+  on_script_failure: report_failing_gate_and_exit_nonzero
+  on_missing_dependency: fail_fast (python3 or target script not found)
+
+governance:
+  human_checkpoint: false
+  approval_matrix_ref: null
+  notes: Read-only; does not modify repository state, so no approval gate applies.
+
+permissions:
+  can_invoke: [Maintainer, Contributor, System Administrator]

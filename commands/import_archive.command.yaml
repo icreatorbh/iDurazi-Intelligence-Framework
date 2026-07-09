@@ -1,0 +1,88 @@
+# Command Definition — import_archive
+#
+# Operational counterpart to Workflow Template 002 (Archive Intelligence)
+# in docs/operations/102_workflow_template_library.md.
+
+id: import_archive
+display_name: "Import Archive"
+version: "1.0.0"
+status: ACTIVE
+
+purpose: >
+  Process archival material — documents, photographs, or records — into
+  verified, provenance-linked knowledge objects, reusing the same
+  evidence and historical verification agents as the interview pipeline.
+
+trigger:
+  event: archive_material_imported
+  natural_language_examples:
+    - "I found old photographs"
+    - "We have a box of letters to digitize"
+    - "Here are scanned records from the county archive"
+    - "Import this archival document"
+
+workflow:
+  file: pipelines/002_archive_intelligence.pipeline.yaml
+  pipeline_id: WTL-002
+  doc_ref: docs/operations/102_workflow_template_library.md#workflow-template-002
+  stages:
+    - stage: import_archive_material
+      agent: null
+    - stage: knowledge_extraction
+      agent: KEA
+    - stage: entity_extraction
+      agent: ERA
+    - stage: evidence_verification
+      agent: EVA
+    - stage: source_reliability_check
+      agent: SRA
+    - stage: historical_verification
+      agent: HVA
+      human_checkpoint: true
+
+agent_chain:
+  primary: KEA
+  chain: [KEA, ERA, EVA, SRA, HVA]
+  chain_ref: agents/registry.json
+
+runtime_requirements:
+  runtime_config: runtime/runtime.config.yaml
+  event_bus_topic: archive.imported
+  memory_layers_touched: [working_memory, institutional_memory, provenance_ledger]
+  orchestration_engine: runtime/engine_registry.json#ROE
+
+inputs:
+  required:
+    - name: Archive Material
+      description: Reference to the document, photograph, or record being imported.
+  optional:
+    - name: Provenance metadata
+      description: Donor, acquisition source, or acquisition date, if known.
+
+outputs:
+  - object: KnowledgeObject[]
+    schema: schemas/json/knowledge_object.schema.json
+  - object: EvidenceAssessment[]
+    schema: docs/runtime/311_verification_engine.md
+  - object: VerificationRecord[]
+    schema: docs/runtime/311_verification_engine.md
+
+validation:
+  - Every stage output must validate against schemas/json/*.schema.json before the next stage runs.
+  - Every output must carry provenance and a confidence score.
+  - KEA must reject inputs that do not conform to the Unified Object Specification.
+
+error_handling:
+  on_low_confidence: escalate_to_human_checkpoint
+  on_schema_violation: reject_and_log
+  on_missing_dependency: halt_pipeline_stage
+  on_checkpoint_timeout: hold_pipeline (never auto-approve; runtime.config.yaml)
+
+governance:
+  human_checkpoint: true
+  checkpoint_stage: historical_verification
+  approval_matrix_ref: governance/decision_rights_matrix.md#approval-matrix
+
+permissions:
+  can_invoke: [Archivist, Researcher]
+  can_approve_checkpoint: [Historian]

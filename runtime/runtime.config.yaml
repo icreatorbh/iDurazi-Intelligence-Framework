@@ -1,0 +1,56 @@
+# Global runtime configuration for the IIF operating system.
+# Derived from docs/runtime/301_runtime_engine.md, 320_memory_operating_system.md,
+# and 324_event_bus_architecture.md. This is the file an actual runtime process
+# would load at startup; the docs describe why these settings exist.
+
+runtime:
+  name: iDurazi Intelligence Framework
+  version: "1.0.0"
+  engine_registry: runtime/engine_registry.json
+  agent_registry: agents/registry.json
+  pipeline_directory: pipelines/
+  schema_directory: schemas/json/
+  metadata_registry: metadata/registry.json
+
+memory:
+  # See docs/runtime/320_memory_operating_system.md
+  model: layered
+  layers:
+    - name: working_memory
+      scope: single_pipeline_run
+      persistence: none
+    - name: institutional_memory
+      scope: framework_wide
+      persistence: durable
+      backing_objects: [Entity, Relationship, KnowledgeObject, TimelineEvent]
+    - name: provenance_ledger
+      scope: framework_wide
+      persistence: append_only
+      note: Every agent output's provenance array is written here; never overwritten.
+
+event_bus:
+  # See docs/runtime/324_event_bus_architecture.md
+  model: topic_based
+  topics:
+    - interview.imported
+    - archive.imported
+    - knowledge_object.created
+    - entity.resolved
+    - relationship.extracted
+    - timeline_event.extracted
+    - story.candidate_created
+    - verification.escalated
+    - community.submission_received
+    - pipeline.stage_completed
+
+orchestration:
+  # See docs/runtime/325_runtime_orchestration_engine.md
+  engine: runtime/engine_registry.json#ROE
+  human_checkpoint_default_timeout_hours: 72
+  on_checkpoint_timeout: hold_pipeline   # never auto-approve
+
+validation:
+  # See docs/runtime/311_verification_engine.md and quality/QUALITY_GATES.md
+  enforce_schema_conformance: true
+  enforce_provenance: true
+  reject_on_missing_confidence: true

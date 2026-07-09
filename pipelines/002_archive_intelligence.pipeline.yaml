@@ -1,0 +1,34 @@
+# Pipeline definition — operational counterpart to a Workflow Template in
+# docs/operations/102_workflow_template_library.md. Stage `agent` values
+# reference agents/registry.json; `human_checkpoint: true` stages are
+# where docs/operations/102 (Architecture Decision 105, "Human
+# Checkpoints") requires manual approval before the pipeline continues.
+
+pipeline_id: WTL-002
+name: Archive Intelligence
+doc_ref: docs/operations/102_workflow_template_library.md#workflow-template-002
+trigger: archive_material_imported
+description: >
+  Processes archival material (documents, photographs, records) into
+  verified knowledge objects, reusing the same verification agents as the
+  interview pipeline.
+
+stages:
+  - stage: import_archive_material
+    agent: null
+  - stage: knowledge_extraction
+    agent: KEA
+  - stage: entity_extraction
+    agent: ERA
+  - stage: evidence_verification
+    agent: EVA
+  - stage: source_reliability_check
+    agent: SRA
+  - stage: historical_verification
+    agent: HVA
+    human_checkpoint: true
+
+outputs:
+  - KnowledgeObject[]
+  - EvidenceAssessment[]
+  - VerificationRecord[]

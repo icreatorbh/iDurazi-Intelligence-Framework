@@ -1,0 +1,69 @@
+# Agent Contract — generated from the Agent Contract Specification
+# (docs/operations/101_agent_contract_specification.md) and the
+# Agent Specification Standard (docs/runtime/305_agent_specification_standard.md).
+#
+# This file is the *operational* contract: what the runtime actually loads
+# to instantiate the agent. The full narrative specification — philosophy,
+# edge cases, worked examples — lives in the source document below and is
+# authoritative if the two ever disagree.
+
+agent_id: HVA
+agent_name: "Historical Verification Agent"
+doc_ref: docs/runtime/314_historical_verification_agent.md
+contract_version: "1.0.0"
+domain: "Verification Agents"
+status: ACTIVE          # ACTIVE | DEPRECATED | EXPERIMENTAL
+
+mission: >
+  Analyze, compare, reconcile, and document historical claims while preserving documentary neutrality, evidentiary integrity, and multiple perspectives.
+
+responsibilities:
+  - Own the full lifecycle of: Analyze, compare, reconcile, and document historical claims
+
+capabilities:
+  - Read upstream objects
+  - Normalize
+  - Classify
+  - Score confidence
+  - Generate IDs
+  - Emit provenance-linked output
+
+inputs:
+  - EvidenceAssessment[]
+  - SourceReliabilityScore[]
+  - KnowledgeObject[]
+
+outputs:
+  - VerificationRecord[]
+
+pipeline_position:
+  upstream:
+    - SRA
+  downstream:
+    - CVA
+
+constraints:
+  - Reject inputs that do not conform to the Unified Object Specification (docs/schemas/034_unified_object_specification.md).
+  - Never fabricate an output field; unknown values must be represented as explicit low-confidence / null, not inferred silently.
+  - All outputs must carry provenance back to source material (docs/core/002_data_model.md).
+  - Operate within the single responsibility declared above — do not absorb responsibilities owned by another agent in this catalog.
+
+quality_requirements:
+  - Every output object conforms to its published JSON Schema in schemas/json/.
+  - Every output carries a confidence score and a provenance trail.
+  - Outputs are idempotent: re-running on unchanged input yields the same result.
+
+failure_policy:
+  on_low_confidence: escalate_to_human_checkpoint
+  on_schema_violation: reject_and_log
+  on_missing_dependency: halt_pipeline_stage
+
+evaluation:
+  method: spot_check_against_source_material
+  cadence: per_release
+  owner: iDurazi Core Team
+
+governance:
+  owner: iDurazi Core Team
+  contract_authority: docs/operations/101_agent_contract_specification.md
+  change_process: See governance/policies/change_control_policy.md

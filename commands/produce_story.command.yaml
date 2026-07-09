@@ -1,0 +1,94 @@
+# Command Definition — produce_story
+#
+# Operational counterpart to Workflow Template 004 (Story Production)
+# in docs/operations/102_workflow_template_library.md.
+
+id: produce_story
+display_name: "Produce Story"
+version: "1.0.0"
+status: ACTIVE
+
+purpose: >
+  Take an approved StoryCandidate through story selection, editorial
+  review, and final historical verification to a publication-ready
+  StoryPackage.
+
+scope_note: >
+  Downstream editorial/visual/publishing engines (docs/engines/012
+  through 032 — e.g. the Editorial Intelligence Engine, Graphics
+  Intelligence Engine, Lower Third Engine) are referenced by this
+  pipeline but have no dedicated agent contract in agents/*.agent.yaml
+  yet. This command therefore stops at StoryPackage. Commands for
+  reel/clip generation and episode publishing are not registered — see
+  FUTURE_COMMANDS.md (create_reel, publish_episode).
+
+trigger:
+  event: story_candidate_approved
+  natural_language_examples:
+    - "This story is ready to move forward"
+    - "Start production on the fisherman story"
+    - "Take this candidate into story production"
+
+workflow:
+  file: pipelines/004_story_production.pipeline.yaml
+  pipeline_id: WTL-004
+  doc_ref: docs/operations/102_workflow_template_library.md#workflow-template-004
+  stages:
+    - stage: story_selection
+      agent: SDA
+    - stage: editorial_review
+      agent: null
+      human_checkpoint: true
+      note: >
+        Editorial Intelligence Engine (docs/engines/014) — no dedicated
+        agent contract yet; see agents/README.md scope note.
+    - stage: final_verification
+      agent: HVA
+      human_checkpoint: true
+
+agent_chain:
+  primary: SDA
+  chain: [SDA, HVA]
+  chain_ref: agents/registry.json
+
+runtime_requirements:
+  runtime_config: runtime/runtime.config.yaml
+  event_bus_topic: story.candidate_created
+  memory_layers_touched: [institutional_memory, provenance_ledger]
+  orchestration_engine: runtime/engine_registry.json#ROE
+
+inputs:
+  required:
+    - name: StoryCandidate
+      description: An existing, approved StoryCandidate (output of new_interview).
+  optional: []
+
+outputs:
+  - object: StoryPackage
+    schema: docs/schemas/037_knowledge_object_specification.md
+
+validation:
+  - Input StoryCandidate must be in an approved state before story_selection runs.
+  - editorial_review and final_verification are hard human checkpoints; the pipeline must not proceed without explicit sign-off.
+
+error_handling:
+  on_low_confidence: escalate_to_human_checkpoint
+  on_schema_violation: reject_and_log
+  on_missing_dependency: halt_pipeline_stage
+  on_checkpoint_timeout: hold_pipeline (never auto-approve; runtime.config.yaml)
+
+governance:
+  human_checkpoint: true
+  checkpoint_stage: [editorial_review, final_verification]
+  approval_matrix_ref: governance/decision_rights_matrix.md#approval-matrix
+  notes: >
+    Publish story package requires Human ✅ AND Committee ✅ — the
+    highest governance tier defined in the Approval Matrix. This command
+    produces the StoryPackage; actual publication is a separate,
+    committee-gated action, not automated by this pipeline.
+
+permissions:
+  can_invoke: [Producer, Editor]
+  can_approve_checkpoint: [Editor, Historian]
+  can_publish: [Producer]
+  requires_committee_approval: true

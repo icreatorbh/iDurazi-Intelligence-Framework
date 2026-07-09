@@ -1,0 +1,43 @@
+{
+  "workflowId": "wf-ex-20260709-001",
+  "pipelineId": "WTL-001",
+  "startedAt": "2026-07-09T09:00:00Z",
+  "completedAt": "2026-07-09T09:07:05Z",
+  "stages": [
+    {
+      "stage": "import_interview",
+      "agent": null,
+      "startedAt": "2026-07-09T09:00:00Z",
+      "completedAt": "2026-07-09T09:00:01Z",
+      "humanCheckpoint": false,
+      "status": "completed"
+    },
+    {
+      "stage": "transcription",
+      "agent": null,
+      "startedAt": "2026-07-09T09:00:01Z",
+      "completedAt": "2026-07-09T09:04:50Z",
+      "humanCheckpoint": false,
+      "status": "completed"
+    },
+    {
+      "stage": "knowledge_extraction",
+      "agent": "KEA",
+      "agentContractVersion": "1.0.0",
+      "startedAt": "2026-07-09T09:05:00Z",
+      "completedAt": "2026-07-09T09:05:03Z",
+      "humanCheckpoint": false,
+      "status": "completed"
+    },
+    {
+      "stage": "entity_extraction",
+      "agent": "ERA",
+      "agentContractVersion": "1.0.0",
+      "startedAt": "2026-07-09T09:07:00Z",
+      "completedAt": "2026-07-09T09:07:05Z",
+      "humanCheckpoint": false,
+      "status": "completed"
+    }
+  ],
+  "_note": "Truncated example — a real WTL-001 run continues through relationship_extraction, timeline_extraction, story_detection, evidence_verification, source_reliability_check, and the historical_verification human checkpoint. See pipelines/001_complete_interview_intelligence.pipeline.yaml."
+}

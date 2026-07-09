@@ -1,0 +1,29 @@
+# Pipeline definition — operational counterpart to a Workflow Template in
+# docs/operations/102_workflow_template_library.md. Stage `agent` values
+# reference agents/registry.json; `human_checkpoint: true` stages are
+# where docs/operations/102 (Architecture Decision 105, "Human
+# Checkpoints") requires manual approval before the pipeline continues.
+
+pipeline_id: WTL-005
+name: Community Knowledge Collection
+doc_ref: docs/operations/102_workflow_template_library.md#workflow-template-005
+trigger: community_submission_received
+description: >
+  Intake and verification path for knowledge, corrections, or identity
+  confirmations submitted by the community rather than produced by the
+  core extraction pipeline.
+
+stages:
+  - stage: submission_intake
+    agent: null
+  - stage: community_verification
+    agent: CVA
+  - stage: identity_verification
+    agent: IVA
+  - stage: integration_decision
+    agent: null
+    human_checkpoint: true
+
+outputs:
+  - CommunityVerificationRecord[]
+  - IdentityVerificationRecord[]

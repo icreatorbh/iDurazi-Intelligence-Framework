@@ -1,0 +1,144 @@
+{
+  "generated": "2026-07-09",
+  "agent_count": 10,
+  "agents": [
+    {
+      "agent_id": "KEA",
+      "doc_id": "306",
+      "name": "Knowledge Extraction Agent",
+      "domain": "Knowledge Agents",
+      "file": "306_kea.agent.yaml",
+      "doc_ref": "docs/runtime/306_knowledge_extraction_agent.md",
+      "upstream": [],
+      "downstream": [
+        "ERA",
+        "REA"
+      ]
+    },
+    {
+      "agent_id": "ERA",
+      "doc_id": "307",
+      "name": "Entity Resolution Agent",
+      "domain": "Verification Agents",
+      "file": "307_era.agent.yaml",
+      "doc_ref": "docs/runtime/307_entity_resolution_agent.md",
+      "upstream": [
+        "KEA"
+      ],
+      "downstream": [
+        "REA",
+        "IVA"
+      ]
+    },
+    {
+      "agent_id": "REA",
+      "doc_id": "308",
+      "name": "Relationship Extraction Agent",
+      "domain": "Knowledge Agents",
+      "file": "308_rea.agent.yaml",
+      "doc_ref": "docs/runtime/308_relationship_extraction_agent.md",
+      "upstream": [
+        "ERA"
+      ],
+      "downstream": [
+        "TEA"
+      ]
+    },
+    {
+      "agent_id": "TEA",
+      "doc_id": "309",
+      "name": "Timeline Extraction Agent",
+      "domain": "Knowledge Agents",
+      "file": "309_tea.agent.yaml",
+      "doc_ref": "docs/runtime/309_timeline_extraction_agent.md",
+      "upstream": [
+        "REA"
+      ],
+      "downstream": [
+        "SDA"
+      ]
+    },
+    {
+      "agent_id": "SDA",
+      "doc_id": "310",
+      "name": "Story Discovery Agent",
+      "domain": "Story Intelligence Agents",
+      "file": "310_sda.agent.yaml",
+      "doc_ref": "docs/runtime/310_story_discovery_agent.md",
+      "upstream": [
+        "TEA"
+      ],
+      "downstream": []
+    },
+    {
+      "agent_id": "EVA",
+      "doc_id": "312",
+      "name": "Evidence Verification Agent",
+      "domain": "Verification Agents",
+      "file": "312_eva.agent.yaml",
+      "doc_ref": "docs/runtime/312_evidence_verification_agent.md",
+      "upstream": [
+        "KEA"
+      ],
+      "downstream": [
+        "SRA",
+        "HVA"
+      ]
+    },
+    {
+      "agent_id": "SRA",
+      "doc_id": "313",
+      "name": "Source Reliability Agent",
+      "domain": "Verification Agents",
+      "file": "313_sra.agent.yaml",
+      "doc_ref": "docs/runtime/313_source_reliability_agent.md",
+      "upstream": [
+        "EVA"
+      ],
+      "downstream": [
+        "HVA"
+      ]
+    },
+    {
+      "agent_id": "HVA",
+      "doc_id": "314",
+      "name": "Historical Verification Agent",
+      "domain": "Verification Agents",
+      "file": "314_hva.agent.yaml",
+      "doc_ref": "docs/runtime/314_historical_verification_agent.md",
+      "upstream": [
+        "SRA"
+      ],
+      "downstream": [
+        "CVA"
+      ]
+    },
+    {
+      "agent_id": "CVA",
+      "doc_id": "315",
+      "name": "Community Verification Agent",
+      "domain": "Verification Agents",
+      "file": "315_cva.agent.yaml",
+      "doc_ref": "docs/runtime/315_community_verification_agent.md",
+      "upstream": [
+        "HVA"
+      ],
+      "downstream": [
+        "IVA"
+      ]
+    },
+    {
+      "agent_id": "IVA",
+      "doc_id": "316",
+      "name": "Identity Verification Agent",
+      "domain": "Verification Agents",
+      "file": "316_iva.agent.yaml",
+      "doc_ref": "docs/runtime/316_identity_verification_agent.md",
+      "upstream": [
+        "ERA",
+        "CVA"
+      ],
+      "downstream": []
+    }
+  ]
+}

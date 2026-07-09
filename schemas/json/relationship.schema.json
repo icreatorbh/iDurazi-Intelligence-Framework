@@ -1,0 +1,93 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://iidurazi.dev/schemas/relationship.schema.json",
+  "title": "Relationship",
+  "description": "Operational JSON Schema derived from docs/schemas/036_relationship_specification.md (Universal Relationship Structure). Produced by agents/308_rea.agent.yaml.",
+  "type": "object",
+  "properties": {
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Per docs/schemas/034_unified_object_specification.md universal object structure."
+    },
+    "status": {
+      "type": "string"
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source": {
+      "type": "string",
+      "description": "Reference to originating material."
+    },
+    "provenance": {
+      "type": "array",
+      "description": "Required by every agent contract in agents/ \u2014 traceability back to source evidence.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "sourceType": {
+            "type": "string"
+          },
+          "sourceRef": {
+            "type": "string"
+          },
+          "span": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "sourceRef"
+        ]
+      }
+    },
+    "relationshipId": {
+      "type": "string"
+    },
+    "relationshipType": {
+      "type": "string"
+    },
+    "sourceEntity": {
+      "type": "string",
+      "description": "entityId of the source Entity."
+    },
+    "targetEntity": {
+      "type": "string",
+      "description": "entityId of the target Entity."
+    },
+    "direction": {
+      "type": "string",
+      "enum": [
+        "DIRECTED",
+        "UNDIRECTED"
+      ]
+    },
+    "verificationStatus": {
+      "type": "string",
+      "enum": [
+        "UNVERIFIED",
+        "PENDING",
+        "VERIFIED",
+        "DISPUTED"
+      ]
+    },
+    "evidenceCount": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "relationshipId",
+    "relationshipType",
+    "sourceEntity",
+    "targetEntity",
+    "confidence",
+    "provenance"
+  ]
+}

@@ -1,0 +1,1394 @@
+[
+  {
+    "num": "000",
+    "fname": "000_project_charter.md",
+    "title": "Project Charter",
+    "cat": "core",
+    "deps": [],
+    "path": "docs/core/000_project_charter.md"
+  },
+  {
+    "num": "001",
+    "fname": "001_system_constitution.md",
+    "title": "System Constitution",
+    "cat": "core",
+    "deps": [
+      "000"
+    ],
+    "path": "docs/core/001_system_constitution.md"
+  },
+  {
+    "num": "002",
+    "fname": "002_data_model.md",
+    "title": "Data Model",
+    "cat": "core",
+    "deps": [
+      "001"
+    ],
+    "path": "docs/core/002_data_model.md"
+  },
+  {
+    "num": "003",
+    "fname": "003_system_architecture.md",
+    "title": "iDurazi Intelligence Framework Architecture",
+    "cat": "architecture",
+    "deps": [
+      "000",
+      "001",
+      "002"
+    ],
+    "path": "docs/architecture/003_system_architecture.md"
+  },
+  {
+    "num": "004",
+    "fname": "004_output_standard.md",
+    "title": "Output Standard Specification",
+    "cat": "schemas",
+    "deps": [
+      "000",
+      "001",
+      "002"
+    ],
+    "path": "docs/schemas/004_output_standard.md"
+  },
+  {
+    "num": "005",
+    "fname": "005_intelligence_model.md",
+    "title": "Intelligence Model Specification",
+    "cat": "architecture",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "003"
+    ],
+    "path": "docs/architecture/005_intelligence_model.md"
+  },
+  {
+    "num": "006",
+    "fname": "006_decision_engine.md",
+    "title": "Decision Engine Specification",
+    "cat": "engines",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "003"
+    ],
+    "path": "docs/engines/006_decision_engine.md"
+  },
+  {
+    "num": "007",
+    "fname": "007_interview_analysis_engine.md",
+    "title": "Interview Analysis Engine (IAE)",
+    "cat": "engines",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "003",
+      "006"
+    ],
+    "path": "docs/engines/007_interview_analysis_engine.md"
+  },
+  {
+    "num": "008",
+    "fname": "008_ingestion_engine.md",
+    "title": "Ingestion Engine",
+    "cat": "engines",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "003",
+      "007"
+    ],
+    "path": "docs/engines/008_ingestion_engine.md"
+  },
+  {
+    "num": "009",
+    "fname": "009_knowledge_extraction_engine.md",
+    "title": "Knowledge Extraction Engine (KEE)",
+    "cat": "engines",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "003",
+      "008"
+    ],
+    "path": "docs/engines/009_knowledge_extraction_engine.md"
+  },
+  {
+    "num": "010",
+    "fname": "010_relationship_engine.md",
+    "title": "Relationship Engine (RE)",
+    "cat": "engines",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "003",
+      "009"
+    ],
+    "path": "docs/engines/010_relationship_engine.md"
+  },
+  {
+    "num": "011",
+    "fname": "011_verification_engine.md",
+    "title": "Verification Engine (VE)",
+    "cat": "engines",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "003",
+      "010"
+    ],
+    "path": "docs/engines/011_verification_engine.md"
+  },
+  {
+    "num": "012",
+    "fname": "012_story_intelligence_engine.md",
+    "title": "Story Intelligence Engine (SIE)",
+    "cat": "engines",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "003",
+      "011"
+    ],
+    "path": "docs/engines/012_story_intelligence_engine.md"
+  },
+  {
+    "num": "013",
+    "fname": "013_opportunity_engine.md",
+    "title": "Opportunity Intelligence Engine (OIE)",
+    "cat": "engines",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "003",
+      "012"
+    ],
+    "path": "docs/engines/013_opportunity_engine.md"
+  },
+  {
+    "num": "014",
+    "fname": "014_editorial_intelligence_engine.md",
+    "title": "Editorial Intelligence Engine (EIE)",
+    "cat": "engines",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "003",
+      "013"
+    ],
+    "path": "docs/engines/014_editorial_intelligence_engine.md"
+  },
+  {
+    "num": "015",
+    "fname": "015_visual_intelligence_engine.md",
+    "title": "Visual Intelligence Engine (VIE)",
+    "cat": "engines",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "003",
+      "014"
+    ],
+    "path": "docs/engines/015_visual_intelligence_engine.md"
+  },
+  {
+    "num": "016",
+    "fname": "016_editing_intelligence_engine.md",
+    "title": "Editing Intelligence Engine (EIE)",
+    "cat": "engines",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "003",
+      "015"
+    ],
+    "path": "docs/engines/016_editing_intelligence_engine.md"
+  },
+  {
+    "num": "017",
+    "fname": "017_audio_intelligence_engine.md",
+    "title": "Audio Intelligence Engine (AIE)",
+    "cat": "engines",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "003",
+      "016"
+    ],
+    "path": "docs/engines/017_audio_intelligence_engine.md"
+  },
+  {
+    "num": "018",
+    "fname": "018_visual_language_standard.md",
+    "title": "Visual Language Standard (VLS)",
+    "cat": "schemas",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "004"
+    ],
+    "path": "docs/schemas/018_visual_language_standard.md"
+  },
+  {
+    "num": "019",
+    "fname": "019_graphics_intelligence_engine.md",
+    "title": "Graphics Intelligence Engine (GIE)",
+    "cat": "engines",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "003",
+      "017"
+    ],
+    "path": "docs/engines/019_graphics_intelligence_engine.md"
+  },
+  {
+    "num": "020",
+    "fname": "020_graphic_component_framework.md",
+    "title": "Graphic Component Framework (GCF)",
+    "cat": "engines",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "003",
+      "019"
+    ],
+    "path": "docs/engines/020_graphic_component_framework.md"
+  },
+  {
+    "num": "021",
+    "fname": "021_lower_third_engine.md",
+    "title": "Lower Third Intelligence Engine (LTIE)",
+    "cat": "engines",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "003",
+      "020"
+    ],
+    "path": "docs/engines/021_lower_third_engine.md"
+  },
+  {
+    "num": "022",
+    "fname": "022_quote_card_engine.md",
+    "title": "Quote Card Intelligence Engine (QCIE)",
+    "cat": "engines",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "003",
+      "021"
+    ],
+    "path": "docs/engines/022_quote_card_engine.md"
+  },
+  {
+    "num": "023",
+    "fname": "023_archive_card_engine.md",
+    "title": "Archive Card Intelligence Engine (ACIE)",
+    "cat": "engines",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "003",
+      "022"
+    ],
+    "path": "docs/engines/023_archive_card_engine.md"
+  },
+  {
+    "num": "024",
+    "fname": "024_location_card_engine.md",
+    "title": "Location Card Intelligence Engine (LCIE)",
+    "cat": "engines",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "003",
+      "023"
+    ],
+    "path": "docs/engines/024_location_card_engine.md"
+  },
+  {
+    "num": "025",
+    "fname": "025_timeline_graphics_engine.md",
+    "title": "Timeline Graphics Intelligence Engine (TGIE)",
+    "cat": "engines",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "003",
+      "024"
+    ],
+    "path": "docs/engines/025_timeline_graphics_engine.md"
+  },
+  {
+    "num": "026",
+    "fname": "026_research_intelligence_engine.md",
+    "title": "Research Intelligence Engine (RIE)",
+    "cat": "engines",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "003",
+      "025"
+    ],
+    "path": "docs/engines/026_research_intelligence_engine.md"
+  },
+  {
+    "num": "027",
+    "fname": "027_content_intelligence_engine.md",
+    "title": "Content Intelligence Engine (CIE)",
+    "cat": "engines",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "003",
+      "026"
+    ],
+    "path": "docs/engines/027_content_intelligence_engine.md"
+  },
+  {
+    "num": "028",
+    "fname": "028_knowledge_asset_management_engine.md",
+    "title": "Knowledge Asset Management Engine (KAME)",
+    "cat": "engines",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "003",
+      "027"
+    ],
+    "path": "docs/engines/028_knowledge_asset_management_engine.md"
+  },
+  {
+    "num": "029",
+    "fname": "029_publishing_intelligence_engine.md",
+    "title": "Publishing Intelligence Engine (PIE)",
+    "cat": "engines",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "003",
+      "028"
+    ],
+    "path": "docs/engines/029_publishing_intelligence_engine.md"
+  },
+  {
+    "num": "030",
+    "fname": "030_community_intelligence_engine.md",
+    "title": "Community Intelligence Engine (CoIE)",
+    "cat": "engines",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "003",
+      "029"
+    ],
+    "path": "docs/engines/030_community_intelligence_engine.md"
+  },
+  {
+    "num": "031",
+    "fname": "031_analytics_intelligence_engine.md",
+    "title": "Analytics Intelligence Engine (AIE)",
+    "cat": "engines",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "003",
+      "030"
+    ],
+    "path": "docs/engines/031_analytics_intelligence_engine.md"
+  },
+  {
+    "num": "032",
+    "fname": "032_feedback_intelligence_engine.md",
+    "title": "Feedback Intelligence Engine (FIE)",
+    "cat": "engines",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "003",
+      "031"
+    ],
+    "path": "docs/engines/032_feedback_intelligence_engine.md"
+  },
+  {
+    "num": "033",
+    "fname": "033_documentary_operating_system_architecture.md",
+    "title": "Documentary Operating System Architecture (DOSA)",
+    "cat": "architecture",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "005"
+    ],
+    "path": "docs/architecture/033_documentary_operating_system_architecture.md"
+  },
+  {
+    "num": "034",
+    "fname": "034_unified_object_specification.md",
+    "title": "Unified Object Specification (UOS)",
+    "cat": "schemas",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "018"
+    ],
+    "path": "docs/schemas/034_unified_object_specification.md"
+  },
+  {
+    "num": "035",
+    "fname": "035_entity_specification.md",
+    "title": "Entity Specification (ES)",
+    "cat": "schemas",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "034"
+    ],
+    "path": "docs/schemas/035_entity_specification.md"
+  },
+  {
+    "num": "036",
+    "fname": "036_relationship_specification.md",
+    "title": "Relationship Specification (RS)",
+    "cat": "schemas",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "035"
+    ],
+    "path": "docs/schemas/036_relationship_specification.md"
+  },
+  {
+    "num": "037",
+    "fname": "037_knowledge_object_specification.md",
+    "title": "Knowledge Object Specification (KOS)",
+    "cat": "schemas",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "036"
+    ],
+    "path": "docs/schemas/037_knowledge_object_specification.md"
+  },
+  {
+    "num": "038",
+    "fname": "038_event_specification.md",
+    "title": "Event Specification (EVS)",
+    "cat": "schemas",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "037"
+    ],
+    "path": "docs/schemas/038_event_specification.md"
+  },
+  {
+    "num": "039",
+    "fname": "039_database_schema_specification.md",
+    "title": "Database Schema Specification (DSS)",
+    "cat": "schemas",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "038"
+    ],
+    "path": "docs/schemas/039_database_schema_specification.md"
+  },
+  {
+    "num": "040",
+    "fname": "040_api_specification.md",
+    "title": "API Specification (APIS)",
+    "cat": "schemas",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "039"
+    ],
+    "path": "docs/schemas/040_api_specification.md"
+  },
+  {
+    "num": "041",
+    "fname": "041_event_bus_specification.md",
+    "title": "Event Bus Specification (EBS)",
+    "cat": "schemas",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "040"
+    ],
+    "path": "docs/schemas/041_event_bus_specification.md"
+  },
+  {
+    "num": "042",
+    "fname": "042_ai_agent_specification.md",
+    "title": "AI Agent Specification (AIAS)",
+    "cat": "schemas",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "041"
+    ],
+    "path": "docs/schemas/042_ai_agent_specification.md"
+  },
+  {
+    "num": "043",
+    "fname": "043_prompt_protocol_specification.md",
+    "title": "Prompt Protocol Specification (PPS)",
+    "cat": "schemas",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "042"
+    ],
+    "path": "docs/schemas/043_prompt_protocol_specification.md"
+  },
+  {
+    "num": "101",
+    "fname": "101_agent_contract_specification.md",
+    "title": "AI Agent Contract Specification (ACS)",
+    "cat": "operations",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "003",
+      "033"
+    ],
+    "path": "docs/operations/101_agent_contract_specification.md"
+  },
+  {
+    "num": "102",
+    "fname": "102_workflow_template_library.md",
+    "title": "Workflow Template Library (WTL)",
+    "cat": "operations",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "003",
+      "033",
+      "101"
+    ],
+    "path": "docs/operations/102_workflow_template_library.md"
+  },
+  {
+    "num": "103",
+    "fname": "103_interview_workflow_master.md",
+    "title": "Interview Workflow Master (IWM)",
+    "cat": "operations",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "003",
+      "033",
+      "102"
+    ],
+    "path": "docs/operations/103_interview_workflow_master.md"
+  },
+  {
+    "num": "104",
+    "fname": "104_orchestration_engine.md",
+    "title": "Documentary Orchestration Engine (DOE)",
+    "cat": "operations",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "003",
+      "033",
+      "103"
+    ],
+    "path": "docs/operations/104_orchestration_engine.md"
+  },
+  {
+    "num": "105",
+    "fname": "105_quality_assurance_framework.md",
+    "title": "Documentary Quality Assurance Framework (DQAF)",
+    "cat": "operations",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "003",
+      "033",
+      "104"
+    ],
+    "path": "docs/operations/105_quality_assurance_framework.md"
+  },
+  {
+    "num": "106",
+    "fname": "106_documentary_governance_framework.md",
+    "title": "Documentary Governance Framework (DGF)",
+    "cat": "operations",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "003",
+      "033",
+      "105"
+    ],
+    "path": "docs/operations/106_documentary_governance_framework.md"
+  },
+  {
+    "num": "107",
+    "fname": "107_reference_implementation.md",
+    "title": "Reference Implementation (RI)",
+    "cat": "operations",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "003",
+      "033",
+      "106"
+    ],
+    "path": "docs/operations/107_reference_implementation.md"
+  },
+  {
+    "num": "108",
+    "fname": "108_file_structure_standard.md",
+    "title": "File Structure Standard (FSS)",
+    "cat": "operations",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "003",
+      "033",
+      "107"
+    ],
+    "path": "docs/operations/108_file_structure_standard.md"
+  },
+  {
+    "num": "109",
+    "fname": "109_configuration_standard.md",
+    "title": "Configuration Standard (CS)",
+    "cat": "operations",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "003",
+      "033",
+      "108"
+    ],
+    "path": "docs/operations/109_configuration_standard.md"
+  },
+  {
+    "num": "110",
+    "fname": "110_project_bootstrap_guide.md",
+    "title": "Project Bootstrap Guide (PBG)",
+    "cat": "operations",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "003",
+      "033",
+      "109"
+    ],
+    "path": "docs/operations/110_project_bootstrap_guide.md"
+  },
+  {
+    "num": "111",
+    "fname": "111_agent_development_guide.md",
+    "title": "AI Agent Development Guide (ADG)",
+    "cat": "operations",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "003",
+      "033",
+      "110"
+    ],
+    "path": "docs/operations/111_agent_development_guide.md"
+  },
+  {
+    "num": "200",
+    "fname": "200_documentary_methodology_foundation.md",
+    "title": "Documentary Methodology Foundation (DMF)",
+    "cat": "methodology",
+    "deps": [
+      "000",
+      "001",
+      "002"
+    ],
+    "path": "docs/methodology/200_documentary_methodology_foundation.md"
+  },
+  {
+    "num": "201",
+    "fname": "201_oral_history_interview_methodology.md",
+    "title": "Oral History Interview Methodology (OHIM)",
+    "cat": "methodology",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "200"
+    ],
+    "path": "docs/methodology/201_oral_history_interview_methodology.md"
+  },
+  {
+    "num": "202",
+    "fname": "202_memory_extraction_techniques.md",
+    "title": "Memory Extraction Techniques (MET)",
+    "cat": "methodology",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "201"
+    ],
+    "path": "docs/methodology/202_memory_extraction_techniques.md"
+  },
+  {
+    "num": "203",
+    "fname": "203_documentary_question_design.md",
+    "title": "Documentary Question Design (DQD)",
+    "cat": "methodology",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "202"
+    ],
+    "path": "docs/methodology/203_documentary_question_design.md"
+  },
+  {
+    "num": "204",
+    "fname": "204_documentary_listening_framework.md",
+    "title": "Documentary Listening Framework (DLF)",
+    "cat": "methodology",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "203"
+    ],
+    "path": "docs/methodology/204_documentary_listening_framework.md"
+  },
+  {
+    "num": "205",
+    "fname": "205_documentary_observation_methodology.md",
+    "title": "Documentary Observation Methodology (DOM)",
+    "cat": "methodology",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "204"
+    ],
+    "path": "docs/methodology/205_documentary_observation_methodology.md"
+  },
+  {
+    "num": "206",
+    "fname": "206_documentary_verification_methodology.md",
+    "title": "Documentary Verification Methodology (DVM)",
+    "cat": "methodology",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "205"
+    ],
+    "path": "docs/methodology/206_documentary_verification_methodology.md"
+  },
+  {
+    "num": "207",
+    "fname": "207_documentary_evidence_framework.md",
+    "title": "Documentary Evidence Framework (DEF)",
+    "cat": "methodology",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "206"
+    ],
+    "path": "docs/methodology/207_documentary_evidence_framework.md"
+  },
+  {
+    "num": "208",
+    "fname": "208_documentary_archive_methodology.md",
+    "title": "Documentary Archive Methodology (DAM)",
+    "cat": "methodology",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "207"
+    ],
+    "path": "docs/methodology/208_documentary_archive_methodology.md"
+  },
+  {
+    "num": "209",
+    "fname": "209_documentary_photograph_analysis.md",
+    "title": "Documentary Photograph Analysis (DPA)",
+    "cat": "methodology",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "208"
+    ],
+    "path": "docs/methodology/209_documentary_photograph_analysis.md"
+  },
+  {
+    "num": "210",
+    "fname": "210_documentary_knowledge_synthesis.md",
+    "title": "Documentary Knowledge Synthesis (DKS)",
+    "cat": "methodology",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "209"
+    ],
+    "path": "docs/methodology/210_documentary_knowledge_synthesis.md"
+  },
+  {
+    "num": "211",
+    "fname": "211_documentary_timeline_methodology.md",
+    "title": "Documentary Timeline Methodology (DTM)",
+    "cat": "methodology",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "210"
+    ],
+    "path": "docs/methodology/211_documentary_timeline_methodology.md"
+  },
+  {
+    "num": "212",
+    "fname": "212_documentary_place_methodology.md",
+    "title": "Documentary Place Methodology (DPM)",
+    "cat": "methodology",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "211"
+    ],
+    "path": "docs/methodology/212_documentary_place_methodology.md"
+  },
+  {
+    "num": "213",
+    "fname": "213_documentary_entity_methodology.md",
+    "title": "Documentary Entity Methodology (DEM)",
+    "cat": "methodology",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "212"
+    ],
+    "path": "docs/methodology/213_documentary_entity_methodology.md"
+  },
+  {
+    "num": "214",
+    "fname": "214_documentary_story_graph_methodology.md",
+    "title": "Documentary Story Graph Methodology (DSGM)",
+    "cat": "methodology",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "213"
+    ],
+    "path": "docs/methodology/214_documentary_story_graph_methodology.md"
+  },
+  {
+    "num": "215",
+    "fname": "215_documentary_content_repurposing_methodology.md",
+    "title": "Documentary Content Repurposing Methodology (DCRM)",
+    "cat": "methodology",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "214"
+    ],
+    "path": "docs/methodology/215_documentary_content_repurposing_methodology.md"
+  },
+  {
+    "num": "216",
+    "fname": "216_documentary_analytics_methodology.md",
+    "title": "Documentary Analytics Methodology (DAM2)",
+    "cat": "methodology",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "215"
+    ],
+    "path": "docs/methodology/216_documentary_analytics_methodology.md"
+  },
+  {
+    "num": "217",
+    "fname": "217_documentary_community_collaboration_methodology.md",
+    "title": "Documentary Community Collaboration Methodology (DCCM)",
+    "cat": "methodology",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "216"
+    ],
+    "path": "docs/methodology/217_documentary_community_collaboration_methodology.md"
+  },
+  {
+    "num": "218",
+    "fname": "218_human_ai_collaboration_methodology.md",
+    "title": "Human-AI Collaboration Methodology (HACM)",
+    "cat": "methodology",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "217"
+    ],
+    "path": "docs/methodology/218_human_ai_collaboration_methodology.md"
+  },
+  {
+    "num": "219",
+    "fname": "219_documentary_intelligence_theory.md",
+    "title": "Documentary Intelligence Theory (DIT)",
+    "cat": "methodology",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "218"
+    ],
+    "path": "docs/methodology/219_documentary_intelligence_theory.md"
+  },
+  {
+    "num": "300",
+    "fname": "300_iif_operating_system.md",
+    "title": "iDurazi Intelligence Framework Operating System",
+    "cat": "architecture",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "033"
+    ],
+    "path": "docs/architecture/300_iif_operating_system.md"
+  },
+  {
+    "num": "301",
+    "fname": "301_runtime_engine.md",
+    "title": "IIF Runtime Engine",
+    "cat": "runtime",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "300"
+    ],
+    "path": "docs/runtime/301_runtime_engine.md"
+  },
+  {
+    "num": "302",
+    "fname": "302_workflow_engine.md",
+    "title": "IIF Workflow Engine",
+    "cat": "runtime",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "300",
+      "301"
+    ],
+    "path": "docs/runtime/302_workflow_engine.md"
+  },
+  {
+    "num": "303",
+    "fname": "303_agent_engine.md",
+    "title": "IIF Agent Engine",
+    "cat": "runtime",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "300",
+      "302"
+    ],
+    "path": "docs/runtime/303_agent_engine.md"
+  },
+  {
+    "num": "304",
+    "fname": "304_agent_catalog.md",
+    "title": "IIF Agent Catalog",
+    "cat": "runtime",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "300",
+      "303"
+    ],
+    "path": "docs/runtime/304_agent_catalog.md"
+  },
+  {
+    "num": "305",
+    "fname": "305_agent_specification_standard.md",
+    "title": "IIF Agent Specification Standard (ASS)",
+    "cat": "runtime",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "300",
+      "304"
+    ],
+    "path": "docs/runtime/305_agent_specification_standard.md"
+  },
+  {
+    "num": "306",
+    "fname": "306_knowledge_extraction_agent.md",
+    "title": "Knowledge Extraction Agent (KEA)",
+    "cat": "runtime",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "300",
+      "305"
+    ],
+    "path": "docs/runtime/306_knowledge_extraction_agent.md"
+  },
+  {
+    "num": "307",
+    "fname": "307_entity_resolution_agent.md",
+    "title": "Entity Resolution Agent (ERA)",
+    "cat": "runtime",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "300",
+      "306"
+    ],
+    "path": "docs/runtime/307_entity_resolution_agent.md"
+  },
+  {
+    "num": "308",
+    "fname": "308_relationship_extraction_agent.md",
+    "title": "Relationship Extraction Agent (REA)",
+    "cat": "runtime",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "300",
+      "307"
+    ],
+    "path": "docs/runtime/308_relationship_extraction_agent.md"
+  },
+  {
+    "num": "309",
+    "fname": "309_timeline_extraction_agent.md",
+    "title": "Timeline Extraction Agent (TEA)",
+    "cat": "runtime",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "300",
+      "308"
+    ],
+    "path": "docs/runtime/309_timeline_extraction_agent.md"
+  },
+  {
+    "num": "310",
+    "fname": "310_story_discovery_agent.md",
+    "title": "Story Discovery Agent (SDA)",
+    "cat": "runtime",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "300",
+      "309"
+    ],
+    "path": "docs/runtime/310_story_discovery_agent.md"
+  },
+  {
+    "num": "311",
+    "fname": "311_verification_engine.md",
+    "title": "IIF Verification Engine",
+    "cat": "runtime",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "300",
+      "310"
+    ],
+    "path": "docs/runtime/311_verification_engine.md"
+  },
+  {
+    "num": "312",
+    "fname": "312_evidence_verification_agent.md",
+    "title": "Evidence Verification Agent (EVA)",
+    "cat": "runtime",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "300",
+      "311"
+    ],
+    "path": "docs/runtime/312_evidence_verification_agent.md"
+  },
+  {
+    "num": "313",
+    "fname": "313_source_reliability_agent.md",
+    "title": "Source Reliability Agent (SRA)",
+    "cat": "runtime",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "300",
+      "312"
+    ],
+    "path": "docs/runtime/313_source_reliability_agent.md"
+  },
+  {
+    "num": "314",
+    "fname": "314_historical_verification_agent.md",
+    "title": "Historical Verification Agent (HVA)",
+    "cat": "runtime",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "300",
+      "313"
+    ],
+    "path": "docs/runtime/314_historical_verification_agent.md"
+  },
+  {
+    "num": "315",
+    "fname": "315_community_verification_agent.md",
+    "title": "Community Verification Agent (CVA)",
+    "cat": "runtime",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "300",
+      "314"
+    ],
+    "path": "docs/runtime/315_community_verification_agent.md"
+  },
+  {
+    "num": "316",
+    "fname": "316_identity_verification_agent.md",
+    "title": "Identity Verification Agent (IVA)",
+    "cat": "runtime",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "300",
+      "315"
+    ],
+    "path": "docs/runtime/316_identity_verification_agent.md"
+  },
+  {
+    "num": "317",
+    "fname": "317_research_intelligence_engine.md",
+    "title": "IIF Research Intelligence Engine",
+    "cat": "runtime",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "300",
+      "316"
+    ],
+    "path": "docs/runtime/317_research_intelligence_engine.md"
+  },
+  {
+    "num": "318",
+    "fname": "318_knowledge_reuse_engine.md",
+    "title": "IIF Knowledge Reuse Engine (KRE)",
+    "cat": "runtime",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "300",
+      "317"
+    ],
+    "path": "docs/runtime/318_knowledge_reuse_engine.md"
+  },
+  {
+    "num": "319",
+    "fname": "319_prompt_operating_system.md",
+    "title": "IIF Prompt Operating System (POS)",
+    "cat": "runtime",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "300",
+      "318"
+    ],
+    "path": "docs/runtime/319_prompt_operating_system.md"
+  },
+  {
+    "num": "320",
+    "fname": "320_memory_operating_system.md",
+    "title": "IIF Memory Operating System (MOS)",
+    "cat": "runtime",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "300",
+      "319"
+    ],
+    "path": "docs/runtime/320_memory_operating_system.md"
+  },
+  {
+    "num": "321",
+    "fname": "321_documentary_ontology.md",
+    "title": "IIF Documentary Ontology",
+    "cat": "schemas",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "043"
+    ],
+    "path": "docs/schemas/321_documentary_ontology.md"
+  },
+  {
+    "num": "322",
+    "fname": "322_json_schema_library.md",
+    "title": "IIF JSON Schema Library (JSL)",
+    "cat": "schemas",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "321"
+    ],
+    "path": "docs/schemas/322_json_schema_library.md"
+  },
+  {
+    "num": "323",
+    "fname": "323_agent_communication_protocol.md",
+    "title": "IIF Agent Communication Protocol (ACP)",
+    "cat": "runtime",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "300",
+      "320"
+    ],
+    "path": "docs/runtime/323_agent_communication_protocol.md"
+  },
+  {
+    "num": "324",
+    "fname": "324_event_bus_architecture.md",
+    "title": "IIF Event Bus Architecture (EBA)",
+    "cat": "runtime",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "300",
+      "323"
+    ],
+    "path": "docs/runtime/324_event_bus_architecture.md"
+  },
+  {
+    "num": "325",
+    "fname": "325_runtime_orchestration_engine.md",
+    "title": "IIF Runtime Orchestration Engine (ROE)",
+    "cat": "runtime",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "300",
+      "324"
+    ],
+    "path": "docs/runtime/325_runtime_orchestration_engine.md"
+  },
+  {
+    "num": "399",
+    "fname": "399_iif_execution_blueprint.md",
+    "title": "iDurazi Intelligence Framework \u2014 Execution Blueprint",
+    "cat": "architecture",
+    "deps": [
+      "000",
+      "001",
+      "002",
+      "300"
+    ],
+    "path": "docs/architecture/399_iif_execution_blueprint.md"
+  },
+  {
+    "num": "400",
+    "fname": "400_institutional_methodology_pack.md",
+    "title": "Institutional Methodology Pack (IMP)",
+    "cat": "appendix",
+    "deps": [
+      "000",
+      "001",
+      "002"
+    ],
+    "path": "docs/appendix/400_institutional_methodology_pack.md"
+  }
+]

@@ -1,0 +1,1811 @@
+{
+  "generated": "2026-07-09",
+  "generator": "metadata/build_registry.py",
+  "document_count": 103,
+  "documents": [
+    {
+      "path": "docs/core/000_project_charter.md",
+      "id": "000",
+      "title": "Project Charter",
+      "category": "core",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [],
+      "related": []
+    },
+    {
+      "path": "docs/core/001_system_constitution.md",
+      "id": "001",
+      "title": "System Constitution",
+      "category": "core",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/core/002_data_model.md",
+      "id": "002",
+      "title": "Data Model",
+      "category": "core",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/001_system_constitution.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/architecture/003_system_architecture.md",
+      "id": "003",
+      "title": "iDurazi Intelligence Framework Architecture",
+      "category": "architecture",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/architecture/005_intelligence_model.md",
+      "id": "005",
+      "title": "Intelligence Model Specification",
+      "category": "architecture",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/architecture/003_system_architecture.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/architecture/033_documentary_operating_system_architecture.md",
+      "id": "033",
+      "title": "Documentary Operating System Architecture (DOSA)",
+      "category": "architecture",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/architecture/005_intelligence_model.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/architecture/300_iif_operating_system.md",
+      "id": "300",
+      "title": "iDurazi Intelligence Framework Operating System",
+      "category": "architecture",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/architecture/033_documentary_operating_system_architecture.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/architecture/399_iif_execution_blueprint.md",
+      "id": "399",
+      "title": "iDurazi Intelligence Framework — Execution Blueprint",
+      "category": "architecture",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/architecture/300_iif_operating_system.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/engines/006_decision_engine.md",
+      "id": "006",
+      "title": "Decision Engine Specification",
+      "category": "engines",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/architecture/003_system_architecture.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/engines/007_interview_analysis_engine.md",
+      "id": "007",
+      "title": "Interview Analysis Engine (IAE)",
+      "category": "engines",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/architecture/003_system_architecture.md",
+        "docs/engines/006_decision_engine.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/engines/008_ingestion_engine.md",
+      "id": "008",
+      "title": "Ingestion Engine",
+      "category": "engines",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/architecture/003_system_architecture.md",
+        "docs/engines/007_interview_analysis_engine.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/engines/009_knowledge_extraction_engine.md",
+      "id": "009",
+      "title": "Knowledge Extraction Engine (KEE)",
+      "category": "engines",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/architecture/003_system_architecture.md",
+        "docs/engines/008_ingestion_engine.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/engines/010_relationship_engine.md",
+      "id": "010",
+      "title": "Relationship Engine (RE)",
+      "category": "engines",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/architecture/003_system_architecture.md",
+        "docs/engines/009_knowledge_extraction_engine.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/engines/011_verification_engine.md",
+      "id": "011",
+      "title": "Verification Engine (VE)",
+      "category": "engines",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/architecture/003_system_architecture.md",
+        "docs/engines/010_relationship_engine.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/engines/012_story_intelligence_engine.md",
+      "id": "012",
+      "title": "Story Intelligence Engine (SIE)",
+      "category": "engines",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/architecture/003_system_architecture.md",
+        "docs/engines/011_verification_engine.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/engines/013_opportunity_engine.md",
+      "id": "013",
+      "title": "Opportunity Intelligence Engine (OIE)",
+      "category": "engines",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/architecture/003_system_architecture.md",
+        "docs/engines/012_story_intelligence_engine.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/engines/014_editorial_intelligence_engine.md",
+      "id": "014",
+      "title": "Editorial Intelligence Engine (EIE)",
+      "category": "engines",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/architecture/003_system_architecture.md",
+        "docs/engines/013_opportunity_engine.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/engines/015_visual_intelligence_engine.md",
+      "id": "015",
+      "title": "Visual Intelligence Engine (VIE)",
+      "category": "engines",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/architecture/003_system_architecture.md",
+        "docs/engines/014_editorial_intelligence_engine.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/engines/016_editing_intelligence_engine.md",
+      "id": "016",
+      "title": "Editing Intelligence Engine (EIE)",
+      "category": "engines",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/architecture/003_system_architecture.md",
+        "docs/engines/015_visual_intelligence_engine.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/engines/017_audio_intelligence_engine.md",
+      "id": "017",
+      "title": "Audio Intelligence Engine (AIE)",
+      "category": "engines",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/architecture/003_system_architecture.md",
+        "docs/engines/016_editing_intelligence_engine.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/engines/019_graphics_intelligence_engine.md",
+      "id": "019",
+      "title": "Graphics Intelligence Engine (GIE)",
+      "category": "engines",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/architecture/003_system_architecture.md",
+        "docs/engines/017_audio_intelligence_engine.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/engines/020_graphic_component_framework.md",
+      "id": "020",
+      "title": "Graphic Component Framework (GCF)",
+      "category": "engines",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/architecture/003_system_architecture.md",
+        "docs/engines/019_graphics_intelligence_engine.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/engines/021_lower_third_engine.md",
+      "id": "021",
+      "title": "Lower Third Intelligence Engine (LTIE)",
+      "category": "engines",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/architecture/003_system_architecture.md",
+        "docs/engines/020_graphic_component_framework.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/engines/022_quote_card_engine.md",
+      "id": "022",
+      "title": "Quote Card Intelligence Engine (QCIE)",
+      "category": "engines",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/architecture/003_system_architecture.md",
+        "docs/engines/021_lower_third_engine.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/engines/023_archive_card_engine.md",
+      "id": "023",
+      "title": "Archive Card Intelligence Engine (ACIE)",
+      "category": "engines",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/architecture/003_system_architecture.md",
+        "docs/engines/022_quote_card_engine.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/engines/024_location_card_engine.md",
+      "id": "024",
+      "title": "Location Card Intelligence Engine (LCIE)",
+      "category": "engines",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/architecture/003_system_architecture.md",
+        "docs/engines/023_archive_card_engine.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/engines/025_timeline_graphics_engine.md",
+      "id": "025",
+      "title": "Timeline Graphics Intelligence Engine (TGIE)",
+      "category": "engines",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/architecture/003_system_architecture.md",
+        "docs/engines/024_location_card_engine.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/engines/026_research_intelligence_engine.md",
+      "id": "026",
+      "title": "Research Intelligence Engine (RIE)",
+      "category": "engines",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/architecture/003_system_architecture.md",
+        "docs/engines/025_timeline_graphics_engine.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/engines/027_content_intelligence_engine.md",
+      "id": "027",
+      "title": "Content Intelligence Engine (CIE)",
+      "category": "engines",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/architecture/003_system_architecture.md",
+        "docs/engines/026_research_intelligence_engine.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/engines/028_knowledge_asset_management_engine.md",
+      "id": "028",
+      "title": "Knowledge Asset Management Engine (KAME)",
+      "category": "engines",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/architecture/003_system_architecture.md",
+        "docs/engines/027_content_intelligence_engine.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/engines/029_publishing_intelligence_engine.md",
+      "id": "029",
+      "title": "Publishing Intelligence Engine (PIE)",
+      "category": "engines",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/architecture/003_system_architecture.md",
+        "docs/engines/028_knowledge_asset_management_engine.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/engines/030_community_intelligence_engine.md",
+      "id": "030",
+      "title": "Community Intelligence Engine (CoIE)",
+      "category": "engines",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/architecture/003_system_architecture.md",
+        "docs/engines/029_publishing_intelligence_engine.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/engines/031_analytics_intelligence_engine.md",
+      "id": "031",
+      "title": "Analytics Intelligence Engine (AIE)",
+      "category": "engines",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/architecture/003_system_architecture.md",
+        "docs/engines/030_community_intelligence_engine.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/engines/032_feedback_intelligence_engine.md",
+      "id": "032",
+      "title": "Feedback Intelligence Engine (FIE)",
+      "category": "engines",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/architecture/003_system_architecture.md",
+        "docs/engines/031_analytics_intelligence_engine.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/schemas/004_output_standard.md",
+      "id": "004",
+      "title": "Output Standard Specification",
+      "category": "schemas",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/schemas/018_visual_language_standard.md",
+      "id": "018",
+      "title": "Visual Language Standard (VLS)",
+      "category": "schemas",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/schemas/004_output_standard.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/schemas/034_unified_object_specification.md",
+      "id": "034",
+      "title": "Unified Object Specification (UOS)",
+      "category": "schemas",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/schemas/018_visual_language_standard.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/schemas/035_entity_specification.md",
+      "id": "035",
+      "title": "Entity Specification (ES)",
+      "category": "schemas",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/schemas/034_unified_object_specification.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/schemas/036_relationship_specification.md",
+      "id": "036",
+      "title": "Relationship Specification (RS)",
+      "category": "schemas",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/schemas/035_entity_specification.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/schemas/037_knowledge_object_specification.md",
+      "id": "037",
+      "title": "Knowledge Object Specification (KOS)",
+      "category": "schemas",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/schemas/036_relationship_specification.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/schemas/038_event_specification.md",
+      "id": "038",
+      "title": "Event Specification (EVS)",
+      "category": "schemas",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/schemas/037_knowledge_object_specification.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/schemas/039_database_schema_specification.md",
+      "id": "039",
+      "title": "Database Schema Specification (DSS)",
+      "category": "schemas",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/schemas/038_event_specification.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/schemas/040_api_specification.md",
+      "id": "040",
+      "title": "API Specification (APIS)",
+      "category": "schemas",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/schemas/039_database_schema_specification.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/schemas/041_event_bus_specification.md",
+      "id": "041",
+      "title": "Event Bus Specification (EBS)",
+      "category": "schemas",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/schemas/040_api_specification.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/schemas/042_ai_agent_specification.md",
+      "id": "042",
+      "title": "AI Agent Specification (AIAS)",
+      "category": "schemas",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/schemas/041_event_bus_specification.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/schemas/043_prompt_protocol_specification.md",
+      "id": "043",
+      "title": "Prompt Protocol Specification (PPS)",
+      "category": "schemas",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/schemas/042_ai_agent_specification.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/schemas/321_documentary_ontology.md",
+      "id": "321",
+      "title": "IIF Documentary Ontology",
+      "category": "schemas",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/schemas/043_prompt_protocol_specification.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/schemas/322_json_schema_library.md",
+      "id": "322",
+      "title": "IIF JSON Schema Library (JSL)",
+      "category": "schemas",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/schemas/321_documentary_ontology.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/operations/101_agent_contract_specification.md",
+      "id": "101",
+      "title": "AI Agent Contract Specification (ACS)",
+      "category": "operations",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/architecture/003_system_architecture.md",
+        "docs/architecture/033_documentary_operating_system_architecture.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/operations/102_workflow_template_library.md",
+      "id": "102",
+      "title": "Workflow Template Library (WTL)",
+      "category": "operations",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/architecture/003_system_architecture.md",
+        "docs/architecture/033_documentary_operating_system_architecture.md",
+        "docs/operations/101_agent_contract_specification.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/operations/103_interview_workflow_master.md",
+      "id": "103",
+      "title": "Interview Workflow Master (IWM)",
+      "category": "operations",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/architecture/003_system_architecture.md",
+        "docs/architecture/033_documentary_operating_system_architecture.md",
+        "docs/operations/102_workflow_template_library.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/operations/104_orchestration_engine.md",
+      "id": "104",
+      "title": "Documentary Orchestration Engine (DOE)",
+      "category": "operations",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/architecture/003_system_architecture.md",
+        "docs/architecture/033_documentary_operating_system_architecture.md",
+        "docs/operations/103_interview_workflow_master.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/operations/105_quality_assurance_framework.md",
+      "id": "105",
+      "title": "Documentary Quality Assurance Framework (DQAF)",
+      "category": "operations",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/architecture/003_system_architecture.md",
+        "docs/architecture/033_documentary_operating_system_architecture.md",
+        "docs/operations/104_orchestration_engine.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/operations/106_documentary_governance_framework.md",
+      "id": "106",
+      "title": "Documentary Governance Framework (DGF)",
+      "category": "operations",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/architecture/003_system_architecture.md",
+        "docs/architecture/033_documentary_operating_system_architecture.md",
+        "docs/operations/105_quality_assurance_framework.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/operations/107_reference_implementation.md",
+      "id": "107",
+      "title": "Reference Implementation (RI)",
+      "category": "operations",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/architecture/003_system_architecture.md",
+        "docs/architecture/033_documentary_operating_system_architecture.md",
+        "docs/operations/106_documentary_governance_framework.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/operations/108_file_structure_standard.md",
+      "id": "108",
+      "title": "File Structure Standard (FSS)",
+      "category": "operations",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/architecture/003_system_architecture.md",
+        "docs/architecture/033_documentary_operating_system_architecture.md",
+        "docs/operations/107_reference_implementation.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/operations/109_configuration_standard.md",
+      "id": "109",
+      "title": "Configuration Standard (CS)",
+      "category": "operations",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/architecture/003_system_architecture.md",
+        "docs/architecture/033_documentary_operating_system_architecture.md",
+        "docs/operations/108_file_structure_standard.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/operations/110_project_bootstrap_guide.md",
+      "id": "110",
+      "title": "Project Bootstrap Guide (PBG)",
+      "category": "operations",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/architecture/003_system_architecture.md",
+        "docs/architecture/033_documentary_operating_system_architecture.md",
+        "docs/operations/109_configuration_standard.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/operations/111_agent_development_guide.md",
+      "id": "111",
+      "title": "AI Agent Development Guide (ADG)",
+      "category": "operations",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/architecture/003_system_architecture.md",
+        "docs/architecture/033_documentary_operating_system_architecture.md",
+        "docs/operations/110_project_bootstrap_guide.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/methodology/200_documentary_methodology_foundation.md",
+      "id": "200",
+      "title": "Documentary Methodology Foundation (DMF)",
+      "category": "methodology",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/methodology/201_oral_history_interview_methodology.md",
+      "id": "201",
+      "title": "Oral History Interview Methodology (OHIM)",
+      "category": "methodology",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/methodology/200_documentary_methodology_foundation.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/methodology/202_memory_extraction_techniques.md",
+      "id": "202",
+      "title": "Memory Extraction Techniques (MET)",
+      "category": "methodology",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/methodology/201_oral_history_interview_methodology.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/methodology/203_documentary_question_design.md",
+      "id": "203",
+      "title": "Documentary Question Design (DQD)",
+      "category": "methodology",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/methodology/202_memory_extraction_techniques.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/methodology/204_documentary_listening_framework.md",
+      "id": "204",
+      "title": "Documentary Listening Framework (DLF)",
+      "category": "methodology",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/methodology/203_documentary_question_design.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/methodology/205_documentary_observation_methodology.md",
+      "id": "205",
+      "title": "Documentary Observation Methodology (DOM)",
+      "category": "methodology",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/methodology/204_documentary_listening_framework.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/methodology/206_documentary_verification_methodology.md",
+      "id": "206",
+      "title": "Documentary Verification Methodology (DVM)",
+      "category": "methodology",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/methodology/205_documentary_observation_methodology.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/methodology/207_documentary_evidence_framework.md",
+      "id": "207",
+      "title": "Documentary Evidence Framework (DEF)",
+      "category": "methodology",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/methodology/206_documentary_verification_methodology.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/methodology/208_documentary_archive_methodology.md",
+      "id": "208",
+      "title": "Documentary Archive Methodology (DAM)",
+      "category": "methodology",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/methodology/207_documentary_evidence_framework.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/methodology/209_documentary_photograph_analysis.md",
+      "id": "209",
+      "title": "Documentary Photograph Analysis (DPA)",
+      "category": "methodology",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/methodology/208_documentary_archive_methodology.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/methodology/210_documentary_knowledge_synthesis.md",
+      "id": "210",
+      "title": "Documentary Knowledge Synthesis (DKS)",
+      "category": "methodology",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/methodology/209_documentary_photograph_analysis.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/methodology/211_documentary_timeline_methodology.md",
+      "id": "211",
+      "title": "Documentary Timeline Methodology (DTM)",
+      "category": "methodology",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/methodology/210_documentary_knowledge_synthesis.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/methodology/212_documentary_place_methodology.md",
+      "id": "212",
+      "title": "Documentary Place Methodology (DPM)",
+      "category": "methodology",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/methodology/211_documentary_timeline_methodology.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/methodology/213_documentary_entity_methodology.md",
+      "id": "213",
+      "title": "Documentary Entity Methodology (DEM)",
+      "category": "methodology",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/methodology/212_documentary_place_methodology.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/methodology/214_documentary_story_graph_methodology.md",
+      "id": "214",
+      "title": "Documentary Story Graph Methodology (DSGM)",
+      "category": "methodology",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/methodology/213_documentary_entity_methodology.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/methodology/215_documentary_content_repurposing_methodology.md",
+      "id": "215",
+      "title": "Documentary Content Repurposing Methodology (DCRM)",
+      "category": "methodology",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/methodology/214_documentary_story_graph_methodology.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/methodology/216_documentary_analytics_methodology.md",
+      "id": "216",
+      "title": "Documentary Analytics Methodology (DAM2)",
+      "category": "methodology",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/methodology/215_documentary_content_repurposing_methodology.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/methodology/217_documentary_community_collaboration_methodology.md",
+      "id": "217",
+      "title": "Documentary Community Collaboration Methodology (DCCM)",
+      "category": "methodology",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/methodology/216_documentary_analytics_methodology.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/methodology/218_human_ai_collaboration_methodology.md",
+      "id": "218",
+      "title": "Human-AI Collaboration Methodology (HACM)",
+      "category": "methodology",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/methodology/217_documentary_community_collaboration_methodology.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/methodology/219_documentary_intelligence_theory.md",
+      "id": "219",
+      "title": "Documentary Intelligence Theory (DIT)",
+      "category": "methodology",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/methodology/218_human_ai_collaboration_methodology.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/runtime/301_runtime_engine.md",
+      "id": "301",
+      "title": "IIF Runtime Engine",
+      "category": "runtime",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/architecture/300_iif_operating_system.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/runtime/302_workflow_engine.md",
+      "id": "302",
+      "title": "IIF Workflow Engine",
+      "category": "runtime",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/architecture/300_iif_operating_system.md",
+        "docs/runtime/301_runtime_engine.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/runtime/303_agent_engine.md",
+      "id": "303",
+      "title": "IIF Agent Engine",
+      "category": "runtime",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/architecture/300_iif_operating_system.md",
+        "docs/runtime/302_workflow_engine.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/runtime/304_agent_catalog.md",
+      "id": "304",
+      "title": "IIF Agent Catalog",
+      "category": "runtime",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/architecture/300_iif_operating_system.md",
+        "docs/runtime/303_agent_engine.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/runtime/305_agent_specification_standard.md",
+      "id": "305",
+      "title": "IIF Agent Specification Standard (ASS)",
+      "category": "runtime",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/architecture/300_iif_operating_system.md",
+        "docs/runtime/304_agent_catalog.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/runtime/306_knowledge_extraction_agent.md",
+      "id": "306",
+      "title": "Knowledge Extraction Agent (KEA)",
+      "category": "runtime",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/architecture/300_iif_operating_system.md",
+        "docs/runtime/305_agent_specification_standard.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/runtime/307_entity_resolution_agent.md",
+      "id": "307",
+      "title": "Entity Resolution Agent (ERA)",
+      "category": "runtime",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/architecture/300_iif_operating_system.md",
+        "docs/runtime/306_knowledge_extraction_agent.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/runtime/308_relationship_extraction_agent.md",
+      "id": "308",
+      "title": "Relationship Extraction Agent (REA)",
+      "category": "runtime",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/architecture/300_iif_operating_system.md",
+        "docs/runtime/307_entity_resolution_agent.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/runtime/309_timeline_extraction_agent.md",
+      "id": "309",
+      "title": "Timeline Extraction Agent (TEA)",
+      "category": "runtime",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/architecture/300_iif_operating_system.md",
+        "docs/runtime/308_relationship_extraction_agent.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/runtime/310_story_discovery_agent.md",
+      "id": "310",
+      "title": "Story Discovery Agent (SDA)",
+      "category": "runtime",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/architecture/300_iif_operating_system.md",
+        "docs/runtime/309_timeline_extraction_agent.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/runtime/311_verification_engine.md",
+      "id": "311",
+      "title": "IIF Verification Engine",
+      "category": "runtime",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/architecture/300_iif_operating_system.md",
+        "docs/runtime/310_story_discovery_agent.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/runtime/312_evidence_verification_agent.md",
+      "id": "312",
+      "title": "Evidence Verification Agent (EVA)",
+      "category": "runtime",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/architecture/300_iif_operating_system.md",
+        "docs/runtime/311_verification_engine.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/runtime/313_source_reliability_agent.md",
+      "id": "313",
+      "title": "Source Reliability Agent (SRA)",
+      "category": "runtime",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/architecture/300_iif_operating_system.md",
+        "docs/runtime/312_evidence_verification_agent.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/runtime/314_historical_verification_agent.md",
+      "id": "314",
+      "title": "Historical Verification Agent (HVA)",
+      "category": "runtime",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/architecture/300_iif_operating_system.md",
+        "docs/runtime/313_source_reliability_agent.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/runtime/315_community_verification_agent.md",
+      "id": "315",
+      "title": "Community Verification Agent (CVA)",
+      "category": "runtime",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/architecture/300_iif_operating_system.md",
+        "docs/runtime/314_historical_verification_agent.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/runtime/316_identity_verification_agent.md",
+      "id": "316",
+      "title": "Identity Verification Agent (IVA)",
+      "category": "runtime",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/architecture/300_iif_operating_system.md",
+        "docs/runtime/315_community_verification_agent.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/runtime/317_research_intelligence_engine.md",
+      "id": "317",
+      "title": "IIF Research Intelligence Engine",
+      "category": "runtime",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/architecture/300_iif_operating_system.md",
+        "docs/runtime/316_identity_verification_agent.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/runtime/318_knowledge_reuse_engine.md",
+      "id": "318",
+      "title": "IIF Knowledge Reuse Engine (KRE)",
+      "category": "runtime",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/architecture/300_iif_operating_system.md",
+        "docs/runtime/317_research_intelligence_engine.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/runtime/319_prompt_operating_system.md",
+      "id": "319",
+      "title": "IIF Prompt Operating System (POS)",
+      "category": "runtime",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/architecture/300_iif_operating_system.md",
+        "docs/runtime/318_knowledge_reuse_engine.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/runtime/320_memory_operating_system.md",
+      "id": "320",
+      "title": "IIF Memory Operating System (MOS)",
+      "category": "runtime",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/architecture/300_iif_operating_system.md",
+        "docs/runtime/319_prompt_operating_system.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/runtime/323_agent_communication_protocol.md",
+      "id": "323",
+      "title": "IIF Agent Communication Protocol (ACP)",
+      "category": "runtime",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/architecture/300_iif_operating_system.md",
+        "docs/runtime/320_memory_operating_system.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/runtime/324_event_bus_architecture.md",
+      "id": "324",
+      "title": "IIF Event Bus Architecture (EBA)",
+      "category": "runtime",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/architecture/300_iif_operating_system.md",
+        "docs/runtime/323_agent_communication_protocol.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/runtime/325_runtime_orchestration_engine.md",
+      "id": "325",
+      "title": "IIF Runtime Orchestration Engine (ROE)",
+      "category": "runtime",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md",
+        "docs/architecture/300_iif_operating_system.md",
+        "docs/runtime/324_event_bus_architecture.md"
+      ],
+      "related": []
+    },
+    {
+      "path": "docs/appendix/400_institutional_methodology_pack.md",
+      "id": "400",
+      "title": "Institutional Methodology Pack (IMP)",
+      "category": "appendix",
+      "status": "FINAL",
+      "version": "1.0.0",
+      "owner": "iDurazi Core Team",
+      "last_updated": "2026-07-09",
+      "depends_on": [
+        "docs/core/000_project_charter.md",
+        "docs/core/001_system_constitution.md",
+        "docs/core/002_data_model.md"
+      ],
+      "related": []
+    }
+  ]
+}

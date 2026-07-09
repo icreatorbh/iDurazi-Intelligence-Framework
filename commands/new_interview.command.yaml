@@ -1,0 +1,121 @@
+# Command Definition — new_interview
+#
+# Operational counterpart to Workflow Template 001 (Complete Interview
+# Intelligence) in docs/operations/102_workflow_template_library.md.
+# This file describes how the Operational Command Layer should present,
+# validate, and route this command. It does not redefine the pipeline —
+# pipelines/001_complete_interview_intelligence.pipeline.yaml remains the
+# executable source of truth for stage order and agent assignment.
+
+id: new_interview
+display_name: "New Interview"
+version: "1.0.0"
+status: ACTIVE
+
+purpose: >
+  Register a new interview with the framework and carry it through the
+  full knowledge-extraction and verification chain, producing reusable,
+  provenance-linked knowledge objects and candidate stories.
+
+trigger:
+  event: interview_imported
+  natural_language_examples:
+    - "I want to interview a fisherman"
+    - "We just finished an interview with a local elder"
+    - "Start a new interview intake"
+    - "I have a recorded conversation to process"
+
+workflow:
+  file: pipelines/001_complete_interview_intelligence.pipeline.yaml
+  pipeline_id: WTL-001
+  doc_ref: docs/operations/102_workflow_template_library.md#workflow-template-001
+  stages:
+    - stage: import_interview
+      agent: null
+      note: Human/ingestion-tool step outside the agent layer.
+    - stage: transcription
+      agent: null
+      note: External transcription service; produces the Transcript object.
+    - stage: speaker_detection
+      agent: null
+    - stage: knowledge_extraction
+      agent: KEA
+    - stage: entity_extraction
+      agent: ERA
+    - stage: relationship_extraction
+      agent: REA
+    - stage: timeline_extraction
+      agent: TEA
+    - stage: story_detection
+      agent: SDA
+    - stage: evidence_verification
+      agent: EVA
+    - stage: source_reliability_check
+      agent: SRA
+    - stage: historical_verification
+      agent: HVA
+      human_checkpoint: true
+      note: Contested or high-stakes historical claims pause here per Architecture Decision 105.
+    - stage: identity_verification
+      agent: IVA
+
+agent_chain:
+  primary: KEA
+  chain: [KEA, ERA, REA, TEA, SDA, EVA, SRA, HVA, IVA]
+  chain_ref: agents/registry.json
+
+runtime_requirements:
+  runtime_config: runtime/runtime.config.yaml
+  event_bus_topic: interview.imported
+  memory_layers_touched: [working_memory, institutional_memory, provenance_ledger]
+  orchestration_engine: runtime/engine_registry.json#ROE
+
+inputs:
+  required:
+    - name: Transcript
+      schema_ref: docs/schemas/034_unified_object_specification.md
+    - name: Interview Metadata
+      schema_ref: docs/core/002_data_model.md
+  optional:
+    - name: Archive References
+    - name: Timeline (partial, if pre-known)
+
+outputs:
+  - object: KnowledgeObject[]
+    schema: schemas/json/knowledge_object.schema.json
+  - object: Entity[]
+    schema: schemas/json/entity.schema.json
+  - object: Relationship[]
+    schema: schemas/json/relationship.schema.json
+  - object: TimelineEvent[]
+    schema: schemas/json/event.schema.json
+  - object: StoryCandidate[]
+    schema: docs/schemas/037_knowledge_object_specification.md
+  - object: VerificationRecord[]
+    schema: docs/runtime/311_verification_engine.md
+
+validation:
+  - Every stage output must validate against its schemas/json/*.schema.json before the next stage runs (runtime.config.yaml → validation.enforce_schema_conformance).
+  - Every output must carry provenance and a confidence score (runtime.config.yaml → validation.enforce_provenance, reject_on_missing_confidence).
+  - KEA must reject inputs that do not conform to the Unified Object Specification (agents/306_kea.agent.yaml → constraints).
+
+error_handling:
+  on_low_confidence: escalate_to_human_checkpoint
+  on_schema_violation: reject_and_log
+  on_missing_dependency: halt_pipeline_stage
+  on_checkpoint_timeout: hold_pipeline (never auto-approve; runtime.config.yaml)
+  source: agents/*.agent.yaml → failure_policy (uniform across the chain)
+
+governance:
+  human_checkpoint: true
+  checkpoint_stage: historical_verification
+  approval_matrix_ref: governance/decision_rights_matrix.md#approval-matrix
+  notes: >
+    HVA output is a Candidate per the Approval Matrix — it must pass
+    human approval (Historian) before being treated as institutional
+    knowledge. A pipeline must not skip this step even under time
+    pressure (governance/policies/escalation_policy.md).
+
+permissions:
+  can_invoke: [Researcher, Archivist, Producer]
+  can_approve_checkpoint: [Historian]

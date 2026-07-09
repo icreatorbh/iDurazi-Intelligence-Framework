@@ -1,0 +1,82 @@
+# Command Definition — discover_lexicon
+#
+# Operational counterpart to Workflow Template 003 (Lexicon Discovery)
+# in docs/operations/102_workflow_template_library.md.
+
+id: discover_lexicon
+display_name: "Discover Lexicon"
+version: "1.0.0"
+status: ACTIVE
+
+purpose: >
+  Detect recurring terms, phrases, and community-specific vocabulary
+  surfaced during knowledge extraction, and route candidate terms to
+  community confirmation for the documentary lexicon.
+
+trigger:
+  event: knowledge_object_created
+  natural_language_examples:
+    - "What terms came up in this interview?"
+    - "Build the lexicon from this knowledge object"
+    - "Check for new vocabulary in this batch"
+
+workflow:
+  file: pipelines/003_lexicon_discovery.pipeline.yaml
+  pipeline_id: WTL-003
+  doc_ref: docs/operations/102_workflow_template_library.md#workflow-template-003
+  stages:
+    - stage: term_detection
+      agent: KEA
+      note: Reuses KEA's extraction output; does not re-run extraction.
+    - stage: community_confirmation
+      agent: CVA
+      human_checkpoint: true
+
+agent_chain:
+  primary: KEA
+  chain: [KEA, CVA]
+  chain_ref: agents/registry.json
+
+runtime_requirements:
+  runtime_config: runtime/runtime.config.yaml
+  event_bus_topic: knowledge_object.created
+  memory_layers_touched: [institutional_memory, provenance_ledger]
+  orchestration_engine: runtime/engine_registry.json#ROE
+
+inputs:
+  required:
+    - name: KnowledgeObject
+      description: >
+        An existing KnowledgeObject, already produced by new_interview or
+        import_archive. This command does not accept raw transcripts or
+        archive material directly — it operates on already-extracted
+        knowledge.
+      schema: schemas/json/knowledge_object.schema.json
+  optional: []
+
+outputs:
+  - object: LexiconEntry[]
+    schema: docs/schemas/037_knowledge_object_specification.md
+
+validation:
+  - Input KnowledgeObject must validate against schemas/json/knowledge_object.schema.json before term detection runs.
+  - Every LexiconEntry must carry provenance back to the source KnowledgeObject.
+
+error_handling:
+  on_low_confidence: escalate_to_human_checkpoint
+  on_schema_violation: reject_and_log
+  on_missing_dependency: halt_pipeline_stage
+  on_checkpoint_timeout: hold_pipeline (never auto-approve; runtime.config.yaml)
+
+governance:
+  human_checkpoint: true
+  checkpoint_stage: community_confirmation
+  approval_matrix_ref: governance/decision_rights_matrix.md#approval-matrix
+  notes: >
+    Community contribution output is a Candidate — requires Human
+    approval, with Committee (Community Reviewer) optional per the
+    Approval Matrix.
+
+permissions:
+  can_invoke: [Researcher, Lexicon Reviewer]
+  can_approve_checkpoint: [Community Reviewer, Lexicon Reviewer]

@@ -1,0 +1,16 @@
+{
+  "objectType": "Transcript",
+  "transcriptId": "transcript-ex-001",
+  "interviewId": "interview-ex-001",
+  "language": "en",
+  "segments": [
+    {
+      "speaker": "Interviewee",
+      "start": "00:04:12",
+      "end": "00:04:41",
+      "text": "My grandfather, Ahmed Al-Durazi, opened the first pearl trading stall in the old souq back in 1938. He ran it with his brother until the market changed in the 1960s."
+    }
+  ],
+  "source": "interview-ex-001.wav",
+  "createdAt": "2026-07-09T09:00:00Z"
+}

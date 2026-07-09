@@ -1,0 +1,258 @@
+# Command Registry — Operational Command Layer (OCL) for the iDurazi
+# Intelligence Framework (IIF).
+#
+# This registry is the single index of every command the operational
+# layer exposes to a user or client. It does not define new behavior —
+# every command here is a thin, named interface onto a pipeline that
+# already exists in pipelines/*.pipeline.yaml, run by agents that already
+# exist in agents/registry.json, producing objects that already validate
+# against schemas/json/*.schema.json.
+#
+# Per the build mandate: no command exists here without a corresponding
+# workflow, agent chain, and schema in the certified framework. Commands
+# that would be useful but are not yet backed by an implementation are
+# listed in FUTURE_COMMANDS.md instead of being registered here.
+#
+# Full per-command detail lives in commands/<id>.command.yaml. This file
+# is the index + summary.
+
+registry_version: "1.2.0"
+generated: "2026-07-09"
+source_framework: idurazi-framework-v1.2.0
+framework_version: "1.2.0"
+
+commands:
+
+  - id: new_interview
+    display_name: "New Interview"
+    description: >
+      Begin the end-to-end interview intelligence pipeline: import a raw
+      interview, transcribe it, and run it through knowledge extraction,
+      entity/relationship/timeline extraction, story detection, and the
+      full verification chain.
+    trigger: interview_imported
+    workflow: pipelines/001_complete_interview_intelligence.pipeline.yaml
+    doc_ref: docs/operations/102_workflow_template_library.md#workflow-template-001
+    primary_agent: KEA
+    secondary_agents: [ERA, REA, TEA, SDA, EVA, SRA, HVA, IVA]
+    required_inputs:
+      - Transcript
+      - Interview Metadata
+    optional_inputs:
+      - Archive References
+      - Timeline (partial, if pre-known)
+    output_type:
+      - KnowledgeObject[]
+      - Entity[]
+      - Relationship[]
+      - TimelineEvent[]
+      - StoryCandidate[]
+      - VerificationRecord[]
+    quality_gates:
+      - schema_conformance (schemas/json/knowledge_object.schema.json, entity.schema.json, relationship.schema.json, event.schema.json)
+      - provenance_required
+      - confidence_required
+    governance:
+      human_checkpoint: true
+      checkpoint_stage: historical_verification
+      approval_ref: governance/decision_rights_matrix.md#approval-matrix
+    schemas:
+      - schemas/json/knowledge_object.schema.json
+      - schemas/json/entity.schema.json
+      - schemas/json/relationship.schema.json
+      - schemas/json/event.schema.json
+    permissions:
+      can_invoke: [Researcher, Archivist, Producer]
+      can_approve_checkpoint: [Historian]
+
+  - id: import_archive
+    display_name: "Import Archive"
+    description: >
+      Process archival material (documents, photographs, records) into
+      verified knowledge objects, reusing the same evidence and
+      historical verification agents as the interview pipeline.
+    trigger: archive_material_imported
+    workflow: pipelines/002_archive_intelligence.pipeline.yaml
+    doc_ref: docs/operations/102_workflow_template_library.md#workflow-template-002
+    primary_agent: KEA
+    secondary_agents: [ERA, EVA, SRA, HVA]
+    required_inputs:
+      - Archive Material (document, photograph, or record reference)
+    optional_inputs:
+      - Provenance metadata (donor, acquisition source, date)
+    output_type:
+      - KnowledgeObject[]
+      - EvidenceAssessment[]
+      - VerificationRecord[]
+    quality_gates:
+      - schema_conformance (schemas/json/knowledge_object.schema.json)
+      - provenance_required
+      - confidence_required
+    governance:
+      human_checkpoint: true
+      checkpoint_stage: historical_verification
+      approval_ref: governance/decision_rights_matrix.md#approval-matrix
+    schemas:
+      - schemas/json/knowledge_object.schema.json
+      - schemas/json/entity.schema.json
+    permissions:
+      can_invoke: [Archivist, Researcher]
+      can_approve_checkpoint: [Historian]
+
+  - id: discover_lexicon
+    display_name: "Discover Lexicon"
+    description: >
+      Detect recurring terms, phrases, and community-specific vocabulary
+      surfaced during knowledge extraction, and route them to community
+      confirmation for the documentary lexicon. Runs against an existing
+      KnowledgeObject rather than re-running extraction.
+    trigger: knowledge_object_created
+    workflow: pipelines/003_lexicon_discovery.pipeline.yaml
+    doc_ref: docs/operations/102_workflow_template_library.md#workflow-template-003
+    primary_agent: KEA
+    secondary_agents: [CVA]
+    required_inputs:
+      - KnowledgeObject (existing, already produced by new_interview or import_archive)
+    optional_inputs: []
+    output_type:
+      - LexiconEntry[]
+    quality_gates:
+      - schema_conformance
+      - provenance_required
+    governance:
+      human_checkpoint: true
+      checkpoint_stage: community_confirmation
+      approval_ref: governance/decision_rights_matrix.md#approval-matrix
+    schemas:
+      - schemas/json/knowledge_object.schema.json
+    permissions:
+      can_invoke: [Researcher, Lexicon Reviewer]
+      can_approve_checkpoint: [Community Reviewer, Lexicon Reviewer]
+
+  - id: produce_story
+    display_name: "Produce Story"
+    description: >
+      Take an approved StoryCandidate (output of new_interview) through
+      story selection, editorial review, and final historical
+      verification to a publication-ready StoryPackage. Downstream
+      editorial/visual/publishing engines (docs/engines/012-032) are
+      referenced but not re-implemented by this command — see
+      FUTURE_COMMANDS.md for create_reel and publish_episode.
+    trigger: story_candidate_approved
+    workflow: pipelines/004_story_production.pipeline.yaml
+    doc_ref: docs/operations/102_workflow_template_library.md#workflow-template-004
+    primary_agent: SDA
+    secondary_agents: [HVA]
+    required_inputs:
+      - StoryCandidate (existing, approved)
+    optional_inputs: []
+    output_type:
+      - StoryPackage
+    quality_gates:
+      - schema_conformance
+      - provenance_required
+    governance:
+      human_checkpoint: true
+      checkpoint_stage: [editorial_review, final_verification]
+      approval_ref: governance/decision_rights_matrix.md#approval-matrix
+      note: >
+        Publish story package requires Human ✅ AND Committee ✅ per the
+        Approval Matrix — the highest governance tier in the framework.
+    schemas:
+      - schemas/json/knowledge_object.schema.json
+    permissions:
+      can_invoke: [Producer, Editor]
+      can_approve_checkpoint: [Editor, Historian]
+      can_publish: [Producer]
+      requires_committee_approval: true
+
+  - id: submit_community_knowledge
+    display_name: "Submit Community Knowledge"
+    description: >
+      Intake path for knowledge, corrections, or identity confirmations
+      submitted by the community rather than produced by the core
+      extraction pipeline.
+    trigger: community_submission_received
+    workflow: pipelines/005_community_knowledge_collection.pipeline.yaml
+    doc_ref: docs/operations/102_workflow_template_library.md#workflow-template-005
+    primary_agent: CVA
+    secondary_agents: [IVA]
+    required_inputs:
+      - Community Submission (free-text or structured correction/claim)
+    optional_inputs:
+      - Referenced KnowledgeObject or Entity ID (if the submission corrects existing knowledge)
+    output_type:
+      - CommunityVerificationRecord[]
+      - IdentityVerificationRecord[]
+    quality_gates:
+      - schema_conformance
+      - provenance_required
+    governance:
+      human_checkpoint: true
+      checkpoint_stage: integration_decision
+      approval_ref: governance/decision_rights_matrix.md#approval-matrix
+    schemas:
+      - schemas/json/entity.schema.json
+    permissions:
+      can_invoke: [Community Reviewer, Researcher]
+      can_approve_checkpoint: [Community Reviewer, Institution Administrator]
+
+# --- Maintenance commands -------------------------------------------
+# Not documentary-production commands, but real, repository-defined
+# operations with an existing implementation (tools/cli.py). Included
+# because Phase 1/2 instructions require deriving commands from every
+# real user operation the repository supports, not only pipeline-backed
+# ones.
+
+  - id: validate_framework
+    display_name: "Validate Framework"
+    description: >
+      Run the full read-only validation gate suite against the
+      repository: front-matter completeness and link integrity.
+      Operational wrapper around `tools/cli.py check`.
+    trigger: validation_requested
+    workflow: tools/cli.py#cmd_check
+    doc_ref: quality/QUALITY_GATES.md
+    primary_agent: null
+    secondary_agents: []
+    required_inputs: []
+    optional_inputs: []
+    output_type:
+      - ValidationReport (stdout / exit code)
+    quality_gates:
+      - front_matter_completeness (scripts/check_front_matter.py)
+      - link_integrity (quality/check_links.py)
+    governance:
+      human_checkpoint: false
+      approval_ref: null
+    schemas: []
+    permissions:
+      can_invoke: [Maintainer, Contributor, System Administrator]
+
+  - id: regenerate_registries
+    display_name: "Regenerate Registries"
+    description: >
+      Regenerate derived artifacts (indexes and the metadata registry)
+      from source front matter. Operational wrapper around
+      `tools/cli.py regenerate`.
+    trigger: regeneration_requested
+    workflow: tools/cli.py#cmd_regenerate
+    doc_ref: quality/QUALITY_GATES.md
+    primary_agent: null
+    secondary_agents: []
+    required_inputs: []
+    optional_inputs: []
+    output_type:
+      - Regenerated docs/**/INDEX.md files
+      - Regenerated metadata/registry.json
+    quality_gates:
+      - index_consistency (scripts/generate_indexes.py, then diff must be empty)
+      - metadata_registry_freshness (metadata/build_registry.py, then diff must be empty)
+    governance:
+      human_checkpoint: false
+      approval_ref: null
+    schemas: []
+    permissions:
+      can_invoke: [Maintainer, System Administrator]
+
+not_supported_yet: see FUTURE_COMMANDS.md

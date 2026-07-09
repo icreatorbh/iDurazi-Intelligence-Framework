@@ -1,0 +1,97 @@
+{
+  "generated": "2026-07-09",
+  "engine_count": 13,
+  "engines": [
+    {
+      "id": "301",
+      "code": "RTE",
+      "name": "IIF Runtime Engine",
+      "doc": "docs/runtime/301_runtime_engine.md",
+      "layer": "core"
+    },
+    {
+      "id": "302",
+      "code": "WFE",
+      "name": "IIF Workflow Engine",
+      "doc": "docs/runtime/302_workflow_engine.md",
+      "layer": "core"
+    },
+    {
+      "id": "303",
+      "code": "AGE",
+      "name": "IIF Agent Engine",
+      "doc": "docs/runtime/303_agent_engine.md",
+      "layer": "core"
+    },
+    {
+      "id": "304",
+      "code": "CAT",
+      "name": "IIF Agent Catalog",
+      "doc": "docs/runtime/304_agent_catalog.md",
+      "layer": "registry"
+    },
+    {
+      "id": "305",
+      "code": "ASS",
+      "name": "Agent Specification Standard",
+      "doc": "docs/runtime/305_agent_specification_standard.md",
+      "layer": "standard"
+    },
+    {
+      "id": "311",
+      "code": "VFE",
+      "name": "IIF Verification Engine",
+      "doc": "docs/runtime/311_verification_engine.md",
+      "layer": "core"
+    },
+    {
+      "id": "317",
+      "code": "RIE",
+      "name": "IIF Research Intelligence Engine",
+      "doc": "docs/runtime/317_research_intelligence_engine.md",
+      "layer": "core"
+    },
+    {
+      "id": "318",
+      "code": "KRE",
+      "name": "IIF Knowledge Reuse Engine",
+      "doc": "docs/runtime/318_knowledge_reuse_engine.md",
+      "layer": "core"
+    },
+    {
+      "id": "319",
+      "code": "POS",
+      "name": "IIF Prompt Operating System",
+      "doc": "docs/runtime/319_prompt_operating_system.md",
+      "layer": "core"
+    },
+    {
+      "id": "320",
+      "code": "MOS",
+      "name": "IIF Memory Operating System",
+      "doc": "docs/runtime/320_memory_operating_system.md",
+      "layer": "core"
+    },
+    {
+      "id": "323",
+      "code": "ACP",
+      "name": "IIF Agent Communication Protocol",
+      "doc": "docs/runtime/323_agent_communication_protocol.md",
+      "layer": "protocol"
+    },
+    {
+      "id": "324",
+      "code": "EBA",
+      "name": "IIF Event Bus Architecture",
+      "doc": "docs/runtime/324_event_bus_architecture.md",
+      "layer": "protocol"
+    },
+    {
+      "id": "325",
+      "code": "ROE",
+      "name": "IIF Runtime Orchestration Engine",
+      "doc": "docs/runtime/325_runtime_orchestration_engine.md",
+      "layer": "core"
+    }
+  ]
+}

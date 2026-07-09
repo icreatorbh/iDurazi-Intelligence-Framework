@@ -1,0 +1,24 @@
+# Pipeline definition — operational counterpart to a Workflow Template in
+# docs/operations/102_workflow_template_library.md. Stage `agent` values
+# reference agents/registry.json; `human_checkpoint: true` stages are
+# where docs/operations/102 (Architecture Decision 105, "Human
+# Checkpoints") requires manual approval before the pipeline continues.
+
+pipeline_id: WTL-003
+name: Lexicon Discovery
+doc_ref: docs/operations/102_workflow_template_library.md#workflow-template-003
+trigger: knowledge_object_created
+description: >
+  Detects recurring terms, phrases, and community-specific vocabulary
+  surfaced during knowledge extraction, for the documentary lexicon.
+
+stages:
+  - stage: term_detection
+    agent: KEA
+    note: Reuses KEA's extraction output; does not re-run extraction.
+  - stage: community_confirmation
+    agent: CVA
+    human_checkpoint: true
+
+outputs:
+  - LexiconEntry[]

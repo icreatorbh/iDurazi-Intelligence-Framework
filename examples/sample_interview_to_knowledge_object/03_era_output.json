@@ -1,0 +1,22 @@
+{
+  "entityId": "entity-ex-001",
+  "entityType": "Person",
+  "canonicalName": "Ahmed Al-Durazi",
+  "alternativeNames": [],
+  "englishName": "Ahmed Al-Durazi",
+  "description": "Pearl trader; opened a stall in the old souq in 1938, per interview-ex-001.",
+  "confidence": 0.78,
+  "status": "PENDING_VERIFICATION",
+  "verificationStatus": "UNVERIFIED",
+  "version": "1.0.0",
+  "provenance": [
+    {
+      "sourceType": "KnowledgeObject",
+      "sourceRef": "ko-ex-001",
+      "span": "title"
+    }
+  ],
+  "createdAt": "2026-07-09T09:07:00Z",
+  "updatedAt": "2026-07-09T09:07:00Z",
+  "_producedBy": "agents/307_era.agent.yaml"
+}

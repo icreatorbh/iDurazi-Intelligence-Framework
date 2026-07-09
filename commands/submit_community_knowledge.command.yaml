@@ -1,0 +1,85 @@
+# Command Definition — submit_community_knowledge
+#
+# Operational counterpart to Workflow Template 005 (Community Knowledge
+# Collection) in docs/operations/102_workflow_template_library.md.
+
+id: submit_community_knowledge
+display_name: "Submit Community Knowledge"
+version: "1.0.0"
+status: ACTIVE
+
+purpose: >
+  Intake and verify knowledge, corrections, or identity confirmations
+  submitted by the community rather than produced by the core extraction
+  pipeline.
+
+trigger:
+  event: community_submission_received
+  natural_language_examples:
+    - "Someone submitted a correction to the archive"
+    - "A community member wants to confirm who's in this photo"
+    - "We received a knowledge submission from the public"
+    - "I want to submit what I know about this person"
+
+workflow:
+  file: pipelines/005_community_knowledge_collection.pipeline.yaml
+  pipeline_id: WTL-005
+  doc_ref: docs/operations/102_workflow_template_library.md#workflow-template-005
+  stages:
+    - stage: submission_intake
+      agent: null
+    - stage: community_verification
+      agent: CVA
+    - stage: identity_verification
+      agent: IVA
+    - stage: integration_decision
+      agent: null
+      human_checkpoint: true
+
+agent_chain:
+  primary: CVA
+  chain: [CVA, IVA]
+  chain_ref: agents/registry.json
+
+runtime_requirements:
+  runtime_config: runtime/runtime.config.yaml
+  event_bus_topic: community.submission_received
+  memory_layers_touched: [working_memory, institutional_memory, provenance_ledger]
+  orchestration_engine: runtime/engine_registry.json#ROE
+
+inputs:
+  required:
+    - name: Community Submission
+      description: Free-text or structured correction, claim, or identification submitted by a community member.
+  optional:
+    - name: Referenced KnowledgeObject or Entity ID
+      description: If the submission corrects or extends existing institutional knowledge.
+
+outputs:
+  - object: CommunityVerificationRecord[]
+    schema: docs/runtime/311_verification_engine.md
+  - object: IdentityVerificationRecord[]
+    schema: docs/runtime/311_verification_engine.md
+
+validation:
+  - Every verification record must carry provenance back to the original submission.
+  - integration_decision is a hard human checkpoint; the pipeline must not integrate a submission into institutional memory without it.
+
+error_handling:
+  on_low_confidence: escalate_to_human_checkpoint
+  on_schema_violation: reject_and_log
+  on_missing_dependency: halt_pipeline_stage
+  on_checkpoint_timeout: hold_pipeline (never auto-approve; runtime.config.yaml)
+
+governance:
+  human_checkpoint: true
+  checkpoint_stage: integration_decision
+  approval_matrix_ref: governance/decision_rights_matrix.md#approval-matrix
+  notes: >
+    Community contribution (CVA output) and identity verification (IVA
+    output) are both Candidates per the Approval Matrix — each requires
+    human approval, with Committee (Community Reviewer) optional.
+
+permissions:
+  can_invoke: [Community Reviewer, Researcher]
+  can_approve_checkpoint: [Community Reviewer, Institution Administrator]

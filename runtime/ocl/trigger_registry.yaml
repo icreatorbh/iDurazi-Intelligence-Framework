@@ -1,0 +1,95 @@
+# Trigger Registry
+#
+# Every trigger a command in this operational layer may fire or listen
+# for. Each entry here corresponds either to:
+#   (a) a topic already declared in runtime/runtime.config.yaml → event_bus.topics, or
+#   (b) a `trigger:` value already declared in a pipelines/*.pipeline.yaml file.
+#
+# No trigger is invented independent of these two sources. Where a
+# pipeline trigger and an event-bus topic refer to the same real-world
+# event but use different naming conventions (snake_case command trigger
+# vs. dot.case event-bus topic), both are listed and cross-referenced —
+# this is a pre-existing convention split in the certified framework,
+# not something this layer resolves by renaming either source.
+
+registry_version: "1.0.0"
+
+triggers:
+
+  - id: interview_imported
+    fires: new_interview
+    source: pipelines/001_complete_interview_intelligence.pipeline.yaml#trigger
+    event_bus_topic: interview.imported
+    description: A raw interview (audio/video + metadata) has been ingested and is ready for transcription and extraction.
+
+  - id: archive_material_imported
+    fires: import_archive
+    source: pipelines/002_archive_intelligence.pipeline.yaml#trigger
+    event_bus_topic: archive.imported
+    description: Archival material (document, photograph, or record) has been ingested and is ready for knowledge extraction.
+
+  - id: knowledge_object_created
+    fires: discover_lexicon
+    source: pipelines/003_lexicon_discovery.pipeline.yaml#trigger
+    event_bus_topic: knowledge_object.created
+    description: >
+      A KnowledgeObject has been produced (by new_interview or
+      import_archive) and is available for downstream lexicon detection.
+    also_fired_by_pipeline_output_of: [new_interview, import_archive]
+
+  - id: story_candidate_approved
+    fires: produce_story
+    source: pipelines/004_story_production.pipeline.yaml#trigger
+    event_bus_topic: story.candidate_created
+    description: >
+      A StoryCandidate produced by new_interview has passed the
+      required approval step and is ready to enter production.
+    note: >
+      The pipeline trigger name (story_candidate_approved) and the
+      event-bus topic name (story.candidate_created) describe adjacent
+      but distinct moments — creation vs. approval. Both are listed as
+      they appear verbatim in their respective source files; this layer
+      does not silently rename either.
+
+  - id: community_submission_received
+    fires: submit_community_knowledge
+    source: pipelines/005_community_knowledge_collection.pipeline.yaml#trigger
+    event_bus_topic: community.submission_received
+    description: A community member has submitted knowledge, a correction, or an identity confirmation.
+
+  - id: validation_requested
+    fires: validate_framework
+    source: commands/validate_framework.command.yaml
+    event_bus_topic: null
+    description: >
+      A user or CI process has requested a read-only validation pass.
+      Not a documentary-domain event; no event-bus topic is declared for
+      it in runtime.config.yaml since it operates outside the runtime
+      layer.
+
+  - id: regeneration_requested
+    fires: regenerate_registries
+    source: commands/regenerate_registries.command.yaml
+    event_bus_topic: null
+    description: >
+      A user or CI process has requested regeneration of derived
+      artifacts (indexes, metadata registry).
+
+# --- Event-bus topics with no command mapped yet ----------------------
+# These topics are declared in runtime/runtime.config.yaml but do not
+# correspond to a user-invocable command in this operational layer —
+# they are internal pipeline-stage signals, not entry points. Listed
+# here for completeness and to make clear they were considered, not
+# missed.
+
+internal_only_topics:
+  - topic: entity.resolved
+    reason: Internal stage-completion signal within new_interview/import_archive (ERA output), not a standalone entry point.
+  - topic: relationship.extracted
+    reason: Internal stage-completion signal within new_interview (REA output), not a standalone entry point.
+  - topic: timeline_event.extracted
+    reason: Internal stage-completion signal within new_interview (TEA output), not a standalone entry point.
+  - topic: verification.escalated
+    reason: Internal signal raised by any verification agent on low confidence; routed to AWAITING_CHECKPOINT per runtime/STATE_MODEL.md, not directly user-invocable.
+  - topic: pipeline.stage_completed
+    reason: Generic per-stage signal used by the orchestration engine (runtime/engine_registry.json#ROE), not command-specific.

@@ -1,0 +1,142 @@
+# Natural Language Request Router
+#
+# Maps free-text user requests to registered commands in
+# commands/command_registry.yaml. This is the front door of the
+# Operational Command Layer: a client (human or AI tool) sends natural
+# language, this router determines intent, and the resolved command
+# takes over.
+#
+# Matching model: keyword/intent matching against `signals`, in the
+# listed priority order. This is intentionally simple (no ML classifier
+# is defined anywhere in the certified framework) — an implementer may
+# swap in a more sophisticated matcher, but the signal lists below are
+# the authoritative source of what each command should catch.
+#
+# Only requests that resolve to a registered command are routed. If no
+# command matches with reasonable confidence, the router must return
+# `unresolved`, not guess — consistent with the framework's "escalate
+# rather than fabricate" principle (PROMPTING_GUIDELINES.md).
+
+router_version: "1.0.0"
+default_on_no_match: unresolved
+escalation_on_ambiguous_match: ask_clarifying_question
+
+routes:
+
+  - command: new_interview
+    signals:
+      - "interview"
+      - "talk to"
+      - "spoke with"
+      - "recorded a conversation"
+      - "new interview"
+      - "interview intake"
+    examples:
+      - input: "I want to interview a fisherman"
+        resolves_to: new_interview
+      - input: "We just finished an interview with a local elder"
+        resolves_to: new_interview
+      - input: "I have a recorded conversation to process"
+        resolves_to: new_interview
+
+  - command: import_archive
+    signals:
+      - "old photographs"
+      - "archive"
+      - "scanned"
+      - "documents to digitize"
+      - "letters"
+      - "records"
+      - "import archive"
+    examples:
+      - input: "I found old photographs"
+        resolves_to: import_archive
+      - input: "We have a box of letters to digitize"
+        resolves_to: import_archive
+      - input: "Here are scanned records from the county archive"
+        resolves_to: import_archive
+
+  - command: discover_lexicon
+    signals:
+      - "lexicon"
+      - "vocabulary"
+      - "terms"
+      - "phrases"
+      - "what terms came up"
+    examples:
+      - input: "What terms came up in this interview?"
+        resolves_to: discover_lexicon
+      - input: "Build the lexicon from this knowledge object"
+        resolves_to: discover_lexicon
+
+  - command: produce_story
+    signals:
+      - "story is ready"
+      - "start production"
+      - "story production"
+      - "move this story forward"
+      - "reel"          # Note: caught here but no create_reel command exists yet — see FUTURE_COMMANDS.md
+    examples:
+      - input: "This story is ready to move forward"
+        resolves_to: produce_story
+      - input: "Start production on the fisherman story"
+        resolves_to: produce_story
+      - input: "I need a Reel"
+        resolves_to: unresolved
+        note: >
+          Matches the "reel" signal at the domain level, but no
+          create_reel command is implemented (docs/engines/019-021 have
+          no agent contract). Router must return unresolved with a
+          pointer to FUTURE_COMMANDS.md rather than silently substitute
+          produce_story, since a StoryPackage is not a Reel.
+
+  - command: submit_community_knowledge
+    signals:
+      - "community submission"
+      - "someone submitted"
+      - "correction"
+      - "confirm who's in this photo"
+      - "I want to submit what I know"
+    examples:
+      - input: "Someone submitted a correction to the archive"
+        resolves_to: submit_community_knowledge
+      - input: "A community member wants to confirm who's in this photo"
+        resolves_to: submit_community_knowledge
+
+  - command: validate_framework
+    signals:
+      - "check the framework"
+      - "validate the repository"
+      - "run the quality gates"
+      - "is everything consistent"
+    examples:
+      - input: "Check the framework for errors"
+        resolves_to: validate_framework
+
+  - command: regenerate_registries
+    signals:
+      - "rebuild the indexes"
+      - "regenerate the metadata"
+      - "refresh the derived files"
+    examples:
+      - input: "Rebuild the indexes"
+        resolves_to: regenerate_registries
+
+# --- Explicitly unresolved examples ----------------------------------
+# Included so implementers and test suites have concrete negative
+# cases: requests that sound plausible but have no backing command in
+# this framework version.
+
+unresolved_examples:
+  - input: "I need a Reel"
+    reason: "No agent contract exists for docs/engines/019-021 (Graphics/Lower Third engines). See FUTURE_COMMANDS.md → create_reel."
+  - input: "Publish this episode"
+    reason: "No agent contract exists for publishing/distribution. See FUTURE_COMMANDS.md → publish_episode."
+  - input: "Search the archive for mentions of the harbor"
+    reason: "No dedicated archive_search command/agent exists; KEA/ERA operate on imported material, not ad hoc queries. See FUTURE_COMMANDS.md → archive_search."
+  - input: "Verify this fact for me"
+    reason: "Verification agents (EVA/SRA/HVA) exist but are pipeline stages, not standalone invocable commands outside new_interview/import_archive. See FUTURE_COMMANDS.md → verify_fact."
+  - input: "Build a timeline of this person's life"
+    reason: "TEA exists and produces TimelineEvent[] but only as a stage of new_interview; no standalone timeline-assembly command exists. See FUTURE_COMMANDS.md → build_timeline."
+  - input: "Generate interview questions for me"
+    reason: "No agent contract exists for question generation anywhere in agents/registry.json. See FUTURE_COMMANDS.md → generate_questions."

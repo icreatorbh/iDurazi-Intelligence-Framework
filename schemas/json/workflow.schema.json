@@ -1,0 +1,79 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://iidurazi.dev/schemas/workflow.schema.json",
+  "title": "WorkflowProvenanceRecord",
+  "description": "Provenance record produced by a pipeline run (pipelines/*.pipeline.yaml). Derived from docs/operations/102_workflow_template_library.md, Architecture Decision 106 (Workflow Provenance).",
+  "type": "object",
+  "properties": {
+    "workflowId": {
+      "type": "string"
+    },
+    "pipelineId": {
+      "type": "string",
+      "description": "Matches pipeline_id in pipelines/*.pipeline.yaml, e.g. WTL-001."
+    },
+    "startedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "completedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "stages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "stage": {
+            "type": "string"
+          },
+          "agent": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "agentContractVersion": {
+            "type": "string"
+          },
+          "startedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "completedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "humanCheckpoint": {
+            "type": "boolean"
+          },
+          "approvedBy": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "completed",
+              "escalated",
+              "failed",
+              "skipped"
+            ]
+          }
+        },
+        "required": [
+          "stage",
+          "status"
+        ]
+      }
+    }
+  },
+  "required": [
+    "workflowId",
+    "pipelineId",
+    "stages"
+  ]
+}

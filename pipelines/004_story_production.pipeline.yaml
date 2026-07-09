@@ -1,0 +1,29 @@
+# Pipeline definition — operational counterpart to a Workflow Template in
+# docs/operations/102_workflow_template_library.md. Stage `agent` values
+# reference agents/registry.json; `human_checkpoint: true` stages are
+# where docs/operations/102 (Architecture Decision 105, "Human
+# Checkpoints") requires manual approval before the pipeline continues.
+
+pipeline_id: WTL-004
+name: Story Production
+doc_ref: docs/operations/102_workflow_template_library.md#workflow-template-004
+trigger: story_candidate_approved
+description: >
+  Takes an approved StoryCandidate (output of WTL-001) through to a
+  publication-ready package. Downstream editorial/visual/publishing
+  engines (docs/engines/012-032) are out of scope for this repo's agent
+  layer and are referenced, not re-implemented, here.
+
+stages:
+  - stage: story_selection
+    agent: SDA
+  - stage: editorial_review
+    agent: null
+    human_checkpoint: true
+    note: Editorial Intelligence Engine (docs/engines/014) — no dedicated agent contract yet; see agents/README.md scope note.
+  - stage: final_verification
+    agent: HVA
+    human_checkpoint: true
+
+outputs:
+  - StoryPackage

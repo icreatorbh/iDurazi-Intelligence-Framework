@@ -1,0 +1,68 @@
+# Command Definition — regenerate_registries
+#
+# Operational wrapper around the existing repository tooling in
+# tools/cli.py (cmd_regenerate).
+
+id: regenerate_registries
+display_name: "Regenerate Registries"
+version: "1.0.0"
+status: ACTIVE
+
+purpose: >
+  Regenerate derived artifacts — per-category document indexes and the
+  metadata registry — from current source front matter. Must be
+  re-run (and outputs committed) any time a document, agent contract,
+  prompt, pipeline, or schema changes (quality/QUALITY_GATES.md).
+
+trigger:
+  event: regeneration_requested
+  natural_language_examples:
+    - "Rebuild the indexes"
+    - "Regenerate the metadata registry"
+    - "Refresh the derived files after my edit"
+
+workflow:
+  file: tools/cli.py
+  entrypoint: "python3 tools/cli.py regenerate"
+  doc_ref: quality/QUALITY_GATES.md
+  steps:
+    - step: generate_indexes
+      command: "python3 scripts/generate_indexes.py"
+    - step: build_registry
+      command: "python3 metadata/build_registry.py"
+
+agent_chain:
+  primary: null
+  chain: []
+  note: This command runs no framework agent; it is a repository-tooling operation.
+
+runtime_requirements:
+  runtime_config: null
+  note: Runs outside the runtime/agent layer; operates on the repository filesystem directly.
+
+inputs:
+  required: []
+  optional: []
+
+outputs:
+  - object: Regenerated docs/**/INDEX.md files
+  - object: Regenerated metadata/registry.json
+
+validation:
+  - After regeneration, validate_framework's index_consistency and metadata_registry_freshness gates should show no further diff.
+
+error_handling:
+  on_script_failure: report_failing_step_and_exit_nonzero
+  on_missing_dependency: fail_fast (python3 or target script not found)
+
+governance:
+  human_checkpoint: false
+  approval_matrix_ref: null
+  notes: >
+    Writes derived files only (indexes, metadata registry); does not
+    touch FINAL document bodies. Per GOVERNANCE.md, non-controversial
+    "index regeneration" changes need single maintainer approval to
+    merge, but the command itself requires no runtime checkpoint.
+
+permissions:
+  can_invoke: [Maintainer, System Administrator]

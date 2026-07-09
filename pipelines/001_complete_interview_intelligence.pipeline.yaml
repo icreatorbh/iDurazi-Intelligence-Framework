@@ -1,0 +1,51 @@
+# Pipeline definition — operational counterpart to a Workflow Template in
+# docs/operations/102_workflow_template_library.md. Stage `agent` values
+# reference agents/registry.json; `human_checkpoint: true` stages are
+# where docs/operations/102 (Architecture Decision 105, "Human
+# Checkpoints") requires manual approval before the pipeline continues.
+
+pipeline_id: WTL-001
+name: Complete Interview Intelligence
+doc_ref: docs/operations/102_workflow_template_library.md#workflow-template-001
+trigger: interview_imported
+description: >
+  The end-to-end path from a raw interview import to verified, reusable
+  knowledge objects and story candidates.
+
+stages:
+  - stage: import_interview
+    agent: null
+    note: Human/ingestion-tool step outside the agent layer.
+  - stage: transcription
+    agent: null
+    note: External transcription service; produces the Transcript object consumed below.
+  - stage: speaker_detection
+    agent: null
+  - stage: knowledge_extraction
+    agent: KEA
+  - stage: entity_extraction
+    agent: ERA
+  - stage: relationship_extraction
+    agent: REA
+  - stage: timeline_extraction
+    agent: TEA
+  - stage: story_detection
+    agent: SDA
+  - stage: evidence_verification
+    agent: EVA
+  - stage: source_reliability_check
+    agent: SRA
+  - stage: historical_verification
+    agent: HVA
+    human_checkpoint: true
+    note: Contested or high-stakes historical claims pause here per Architecture Decision 105.
+  - stage: identity_verification
+    agent: IVA
+
+outputs:
+  - KnowledgeObject[]
+  - Entity[]
+  - Relationship[]
+  - TimelineEvent[]
+  - StoryCandidate[]
+  - VerificationRecord[]
