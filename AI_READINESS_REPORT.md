@@ -10,7 +10,7 @@ this environment cannot perform. Where a claim can't be verified
 statically, it's marked as such rather than asserted.
 
 ## Repository characteristics relevant to AI tooling
-
+ 
 | Characteristic | Value |
 |---|---|
 | Total size | 2.0 MB |
