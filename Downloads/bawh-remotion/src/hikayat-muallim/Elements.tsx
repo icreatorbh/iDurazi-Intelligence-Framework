@@ -1215,26 +1215,77 @@ export const HikayatLibraryElement: React.FC<HikayatLibraryProps> = (props) => {
       }
       switch (effectiveFrameStyle) {
         case 'portrait':
-          return { frameSrc: staticFile('collage/vintage-parchment-photo-frame-portrait-3x4-alpha.png'), aspectRatio: '3 / 4' };
+          return { frameSrc: staticFile('collage/vintage-parchment-photo-frame-portrait-3x4-alpha.png'), aspectRatio: '3 / 4', frameRatio: 3 / 4 };
         case 'landscape':
-          return { frameSrc: staticFile('collage/vintage-parchment-photo-frame-landscape-4x3-alpha.png'), aspectRatio: '4 / 3' };
+          return { frameSrc: staticFile('collage/vintage-parchment-photo-frame-landscape-4x3-alpha.png'), aspectRatio: '4 / 3', frameRatio: 4 / 3 };
         case 'square':
-          return { frameSrc: staticFile('collage/vintage-parchment-photo-frame-square-1x1-alpha.png'), aspectRatio: '1 / 1' };
+          return { frameSrc: staticFile('collage/vintage-parchment-photo-frame-square-1x1-alpha.png'), aspectRatio: '1 / 1', frameRatio: 1 };
         default:
-          return { frameSrc: null, aspectRatio: '' };
+          return { frameSrc: null, aspectRatio: '', frameRatio: 1 };
       }
+    };
+
+    // Compute fitted pixel rect for frame within layout box (percentage-based)
+    // Returns { left, top, width, height } in pixels, centered within the box
+    const computeFittedFrameRect = (boxStyle: React.CSSProperties, frameRatio: number) => {
+      // Layout box percentages relative to canvas
+      const boxLeftPct = boxStyle.left ? Number(String(boxStyle.left).replace('%', '')) : boxStyle.right ? 100 - Number(String(boxStyle.right).replace('%', '')) - (boxStyle.width ? Number(String(boxStyle.width).replace('%', '')) : 0) : 0;
+      const boxTopPct = boxStyle.top ? Number(String(boxStyle.top).replace('%', '')) : 0;
+      const boxWidthPct = boxStyle.width ? Number(String(boxStyle.width).replace('%', '')) : 0;
+      const boxHeightPct = boxStyle.height ? Number(String(boxStyle.height).replace('%', '')) : 0;
+
+      // Convert to pixels
+      const boxLeft = (boxLeftPct / 100) * width;
+      const boxTop = (boxTopPct / 100) * height;
+      const boxWidth = (boxWidthPct / 100) * width;
+      const boxHeight = (boxHeightPct / 100) * height;
+      const boxRatio = boxWidth / boxHeight;
+
+      let fittedWidth, fittedHeight, fittedLeft, fittedTop;
+      if (frameRatio > boxRatio) {
+        // Frame is wider than box: fit to box width, center vertically
+        fittedWidth = boxWidth;
+        fittedHeight = boxWidth / frameRatio;
+        fittedLeft = boxLeft;
+        fittedTop = boxTop + (boxHeight - fittedHeight) / 2;
+      } else {
+        // Frame is taller than box: fit to box height, center horizontally
+        fittedHeight = boxHeight;
+        fittedWidth = boxHeight * frameRatio;
+        fittedTop = boxTop;
+        fittedLeft = boxLeft + (boxWidth - fittedWidth) / 2;
+      }
+      return { left: fittedLeft, top: fittedTop, width: fittedWidth, height: fittedHeight };
     };
 
     const mainFrameProps = getFrameProps(frameStyle, mainPhotoStyle);
     const secondFrameProps = getFrameProps(frameStyle, secondPhotoStyle);
 
+    const mainFittedRect = mainFrameProps.frameSrc ? computeFittedFrameRect(mainPhotoStyle, mainFrameProps.frameRatio) : null;
+    const secondFittedRect = secondFrameProps.frameSrc ? computeFittedFrameRect(secondPhotoStyle, secondFrameProps.frameRatio) : null;
+
     // Apply the photo's entry motion (transform/scale/opacity/filter) to the
     // whole photo+frame unit so the frame moves and scales together with the
-    // image as a single piece.
+    // image as a single piece. The unit's own motion settles at identity:
+    // the controller's final pan/zoom lives on the static photo layer inside
+    // the frame, so those values are never applied twice at rest.
+    const unitEntranceMotion = (motion: HikayatPhotoMotion): HikayatPhotoMotion => ({
+      ...motion,
+      imageFinalX: 0,
+      imageFinalY: 0,
+      imageFinalScale: 1,
+    });
     const unitStyle = (motion: HikayatPhotoMotion, base: React.CSSProperties): React.CSSProperties => {
       const animation = getHikayatPhotoMotion(frame, durationInFrames, motion);
+      // scale/x/y are controller pass-through values for the inner photo's
+      // static transform, not box styles; `scale` is a real CSS property and
+      // would double-scale the unit if it leaked onto the div.
+      const box = {...base} as Record<string, unknown>;
+      delete box.scale;
+      delete box.x;
+      delete box.y;
       return {
-        ...base,
+        ...(box as React.CSSProperties),
         position: 'absolute' as const,
         opacity: animation.opacity,
         transform: animation.transform,
@@ -1244,20 +1295,40 @@ export const HikayatLibraryElement: React.FC<HikayatLibraryProps> = (props) => {
     };
 
     // Wrapper component for photo with vintage frame
+    // When fittedRect is provided (in pixels), the outer div locks to the frame's
+    // natural aspect ratio fitted within the layout box, so frame and photo align
+    // perfectly with backgroundSize: 'contain' (no stretching, no letterboxing).
     const FrameWrapper = ({
       children,
       frameSrc,
       aspectRatio,
-      style
+      style,
+      fittedRect
     }: {
       children: React.ReactNode;
       frameSrc: string | null;
       aspectRatio: string;
       style: React.CSSProperties;
+      fittedRect?: { left: number; top: number; width: number; height: number } | null;
     }) => {
       if (!frameSrc) return <div style={style}>{children}</div>;
+      const outerStyle = fittedRect
+        ? {
+            // The fitted rect discards the % box, so carry the unit's entry
+            // motion (opacity/transform/filter) onto it explicitly — the frame
+            // and photo must move as one piece during the entrance.
+            ...style,
+            position: 'absolute' as const,
+            right: undefined,
+            left: fittedRect.left,
+            top: fittedRect.top,
+            width: fittedRect.width,
+            height: fittedRect.height,
+            overflow: 'visible',
+          }
+        : { ...style, position: 'relative' as const, display: 'inline-block' };
       return (
-        <div style={{ ...style, position: 'relative', display: 'inline-block' }}>
+        <div style={outerStyle}>
           <div
             style={{
               position: 'absolute',
@@ -1292,7 +1363,8 @@ export const HikayatLibraryElement: React.FC<HikayatLibraryProps> = (props) => {
         <FrameWrapper
           frameSrc={mainFrameProps.frameSrc}
           aspectRatio={mainFrameProps.aspectRatio}
-          style={unitStyle(imageMotion, { ...mainPhotoStyle, overflow: 'hidden' })}
+          style={unitStyle(unitEntranceMotion(imageMotion), { ...mainPhotoStyle, overflow: 'hidden' })}
+          fittedRect={mainFittedRect}
         >
           {photo(p.image, imageMotion, { width: '100%', height: '100%', transform: `scale(${mainPhotoStyle.scale || 1}) translate(${mainPhotoStyle.x || 0}px, ${mainPhotoStyle.y || 0}px)` }, true)}
         </FrameWrapper>
@@ -1300,7 +1372,8 @@ export const HikayatLibraryElement: React.FC<HikayatLibraryProps> = (props) => {
           <FrameWrapper
             frameSrc={secondFrameProps.frameSrc}
             aspectRatio={secondFrameProps.aspectRatio}
-            style={unitStyle(image2Motion, { ...secondPhotoStyle, overflow: 'hidden' })}
+            style={unitStyle(unitEntranceMotion(image2Motion), { ...secondPhotoStyle, overflow: 'hidden' })}
+            fittedRect={secondFittedRect}
           >
             <HikayatAnimatedPhoto
               src={p.image2}
